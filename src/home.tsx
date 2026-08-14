@@ -1,5 +1,4 @@
-import React from 'react'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import './home.css'
@@ -14,11 +13,20 @@ import {
     SiGooglecloud, SiSupabase, SiVercel, SiC, SiCloudinary, SiGit, SiSonarqube, SiCentos,
     SiKalilinux, SiDocker
 } from 'react-icons/si'
-import { FaJava, FaWindows, FaMoon } from 'react-icons/fa6'
+import { FaJava, FaWindows, FaMoon, FaCode } from 'react-icons/fa6'
+import { 
+    HiOutlineArrowUpRight, 
+    HiOutlineDocumentText, 
+    HiOutlineEnvelope, 
+    HiSparkles, 
+    HiOutlineCheck,
+    HiOutlineGlobeAlt
+} from 'react-icons/hi2'
 import CV from './assets/CV 2026.pdf'
 import { useTheme } from './useTheme'
 import SeasonalParticles from './components/particles'
 import PangGPT from './components/PangGPT'
+import { useScrollReveal } from './useScrollReveal'
 
 const toolkit = {
     languages: [
@@ -71,48 +79,94 @@ const toolkit = {
 function Home() {
     const { t, i18n } = useTranslation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    useTheme(); // keeps html class in sync
+    useTheme();
+    useScrollReveal();
 
     useEffect(() => {
         document.documentElement.lang = i18n.language;
     }, [i18n.language]);
 
-    // Close menu when a link is clicked
     const closeMenu = () => setIsMenuOpen(false);
 
     return (
         <div className='home-container'>
-            <div className='main-header'>
-                <HomeHeader isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-                <NavigationBar />
-            </div>
+            <header className='main-header'>
+                <div className='header-inner'>
+                    <HomeHeader isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+                    <NavigationBar />
+                </div>
+            </header>
             
             <MobileNavDrawer isOpen={isMenuOpen} onClose={closeMenu} />
 
             <SeasonalParticles />
 
-            <div className='page-content'>
-                <div className='main-body'>
-                    <section className='introduction' id="home">
-                        <div className='introduction-left'>
-                            <h1>{t('home.greeting')}</h1>
-                            <p>{t('home.intro1')}</p>
-                            <p>{t('home.intro2')}</p>
+            <main className='page-content'>
+                {/* Hero Section */}
+                <section className='hero-section' id="home">
+                    <div className='hero-layout'>
+                        <div className='hero-content reveal-init'>
+                            <div className='status-badge'>
+                                <span className='status-dot' />
+                                <span>Software Developer &bull; Junior @ AUPP</span>
+                            </div>
+                            <h1 className='hero-title'>{t('home.greeting')}</h1>
+                            <p className='hero-subtitle'>{t('home.intro1')}</p>
+                            <p className='hero-desc'>{t('home.intro2')}</p>
+
+                            <div className='hero-cta-group'>
+                                <a href="#projects" className='btn-primary'>
+                                    <span>{t('nav.projects')}</span>
+                                    <HiOutlineArrowUpRight className='btn-icon' />
+                                </a>
+                                <a href="#contact" className='btn-secondary'>
+                                    <HiOutlineEnvelope className='btn-icon' />
+                                    <span>{t('nav.contact')}</span>
+                                </a>
+                                <button 
+                                    onClick={() => window.open(CV)} 
+                                    className='btn-ghost'
+                                    title={t('footer.viewCV')}
+                                >
+                                    <HiOutlineDocumentText className='btn-icon' />
+                                    <span>CV</span>
+                                </button>
+                            </div>
                         </div>
-                        <div className='introduction-right'>
-                            <img src={selfPortrait} alt="Piseth Tyvirakpoung" width={320} height={460} />
+
+                        <div className='hero-visual reveal-init stagger-2'>
+                            <div className='avatar-halo' />
+                            <div className='avatar-frame'>
+                                <img 
+                                    src={selfPortrait} 
+                                    alt="Piseth Tyvirakpoung" 
+                                    className='avatar-img'
+                                    width={340} 
+                                    height={460} 
+                                />
+                                <div className='avatar-floating-badge'>
+                                    <HiSparkles className='badge-sparkle-icon' />
+                                    <span>Tech &bull; Code &bull; Build</span>
+                                </div>
+                            </div>
                         </div>
-                    </section>
-                </div>
+                    </div>
+                </section>
+
                 <Education />
                 <Experience />
                 <ToolKit />
                 <Projects />
-                <div className='main-footer'>
+                
+                <section className='main-footer' id="contact">
                     <Footer />
-                </div>
-                <p className='copyright-text'>{t('copyright')}</p>
-            </div>
+                </section>
+                
+                <footer className='copyright-section'>
+                    <p className='copyright-text'>{t('copyright')}</p>
+                </footer>
+            </main>
+
             <PangGPT />
         </div>
     )
@@ -137,52 +191,59 @@ function HomeHeader({ isMenuOpen, setIsMenuOpen }: { isMenuOpen: boolean, setIsM
     };
 
     return (
-        <div className='header-titles'>
-            <h3>{t('nav.name')}</h3>
+        <div className='header-left-group'>
+            <a href="#home" className='brand-logo'>
+                <span className='brand-icon'><FaCode /></span>
+                <span className='brand-text'>{t('nav.name')}</span>
+            </a>
 
-            <button
-                className="theme-toggle"
-                onClick={toggleTheme}
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                title={theme === 'dark' ? 'Autumn day mode' : 'Winter night mode'}
-            >
-                {theme === 'dark' ? <FaMoon /> : <span className="griddy-icons--sun" />}
-            </button>
+            <div className='header-controls'>
+                <div className='language-selector'>
+                    <button
+                        className='language-button'
+                        onClick={() => setIsLangOpen(!isLangOpen)}
+                        aria-label="Select language"
+                    >
+                        <img src={currentLanguage.flag} alt={currentLanguage.label} className='language-flag' />
+                        <span className='language-code-text'>{currentLanguage.label}</span>
+                        <span className='language-arrow'>{isLangOpen ? '▲' : '▼'}</span>
+                    </button>
+                    {isLangOpen && (
+                        <div className='language-dropdown'>
+                            {languages.map((lang) => (
+                                <button
+                                    key={lang.code}
+                                    className={`language-option ${lang.code === i18n.language ? 'active' : ''}`}
+                                    onClick={() => handleLanguageChange(lang.code)}
+                                >
+                                    <img src={lang.flag} alt={lang.label} className='language-flag' />
+                                    <span>{lang.label}</span>
+                                    {lang.code === i18n.language && <HiOutlineCheck className='lang-check-icon' />}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
 
-            <div className='language-selector'>
                 <button
-                    className='language-button'
-                    onClick={() => setIsLangOpen(!isLangOpen)}
+                    className="theme-toggle"
+                    onClick={toggleTheme}
+                    aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                    title={theme === 'dark' ? 'Autumn day mode' : 'Winter night mode'}
                 >
-                    <img src={currentLanguage.flag} alt={currentLanguage.label} className='language-flag' />
-                    {currentLanguage.label}
-                    <span className='language-arrow'>{isLangOpen ? '▲' : '▼'}</span>
+                    {theme === 'dark' ? <FaMoon /> : <span className="griddy-icons--sun" />}
                 </button>
-                {isLangOpen && (
-                    <div className='language-dropdown'>
-                        {languages.map((lang) => (
-                            <button
-                                key={lang.code}
-                                className={`language-option ${lang.code === i18n.language ? 'active' : ''}`}
-                                onClick={() => handleLanguageChange(lang.code)}
-                            >
-                                <img src={lang.flag} alt={lang.label} className='language-flag' />
-                                {lang.label}
-                            </button>
-                        ))}
-                    </div>
-                )}
-            </div>
 
-            <button 
-                className={`hamburger-btn ${isMenuOpen ? 'open' : ''}`} 
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                aria-label="Toggle menu"
-            >
-                <span className="hamburger-bar"></span>
-                <span className="hamburger-bar"></span>
-                <span className="hamburger-bar"></span>
-            </button>
+                <button 
+                    className={`hamburger-btn ${isMenuOpen ? 'open' : ''}`} 
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    aria-label="Toggle menu"
+                >
+                    <span className="hamburger-bar"></span>
+                    <span className="hamburger-bar"></span>
+                    <span className="hamburger-bar"></span>
+                </button>
+            </div>
         </div>
     )
 }
@@ -193,6 +254,7 @@ function NavigationBar() {
     const navItems = [
         { label: t('nav.home'), href: "#home" },
         { label: t('nav.education'), href: "#education" },
+        { label: t('nav.experience'), href: "#experience" },
         { label: t('nav.skills'), href: "#toolkit" },
         { label: t('nav.projects'), href: "#projects" },
         { label: t('nav.contact'), href: "#contact" },
@@ -216,8 +278,8 @@ function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean, onClose: () => 
 
     const navItems = [
         { label: t('nav.home'), href: "#home" },
-        { label: t('nav.experience'), href: "#experience" },
         { label: t('nav.education'), href: "#education" },
+        { label: t('nav.experience'), href: "#experience" },
         { label: t('nav.skills'), href: "#toolkit" },
         { label: t('nav.projects'), href: "#projects" },
         { label: t('nav.contact'), href: "#contact" },
@@ -241,11 +303,10 @@ function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean, onClose: () => 
 
 function ToolKit() {
     const { t } = useTranslation();
+    const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
     const formatCategoryName = (name: string) => {
-        // Special case for devOps
         if (name === 'devOps') return 'DevOps';
-        // Convert camelCase to space-separated words
         return name
             .replace(/([A-Z])/g, ' $1')
             .replace(/^./, str => str.toUpperCase())
@@ -254,36 +315,67 @@ function ToolKit() {
 
     const getCategoryTranslation = (name: string) => {
         const key = name.toLowerCase();
-        // Try lowercase key first (for simple keys like 'languages', 'frameworks')
         if (t(`toolkit.${key}`) !== `toolkit.${key}`) {
             return t(`toolkit.${key}`);
         }
-        // Try camelCase key (for keys like 'cloudServices', 'authenticationServices')
         if (t(`toolkit.${name}`) !== `toolkit.${name}`) {
             return t(`toolkit.${name}`);
         }
         return formatCategoryName(name);
     };
 
+    const categories = Object.keys(toolkit);
+
     return (
-        <div className='toolkit-container' id="toolkit">
-            <h3>{t('toolkit.title')}</h3>
-            <hr className='divider-line' />
-            <div className='toolkit-cards-container'>
-                {Object.entries(toolkit).map(([category, skills]) => (
-                    <div key={category} className='toolkit-category'>
-                        <h4 className='toolkit-category-title'>{getCategoryTranslation(category)}</h4>
+        <section className='toolkit-container' id="toolkit">
+            <div className='section-heading-wrapper reveal-init'>
+                <span className='section-tag'>Expertise</span>
+                <h2 className='section-title'>{t('toolkit.title')}</h2>
+                <div className='section-divider' />
+            </div>
+
+            {/* Category filter pills */}
+            <div className='toolkit-filter-tabs reveal-init'>
+                <button
+                    className={`toolkit-tab ${selectedCategory === 'all' ? 'active' : ''}`}
+                    onClick={() => setSelectedCategory('all')}
+                >
+                    All Tools
+                </button>
+                {categories.map((cat) => (
+                    <button
+                        key={cat}
+                        className={`toolkit-tab ${selectedCategory === cat ? 'active' : ''}`}
+                        onClick={() => setSelectedCategory(cat)}
+                    >
+                        {getCategoryTranslation(cat)}
+                    </button>
+                ))}
+            </div>
+
+            <div className='toolkit-cards-container reveal-init'>
+                {Object.entries(toolkit)
+                    .filter(([cat]) => selectedCategory === 'all' || selectedCategory === cat)
+                    .map(([category, skills]) => (
+                    <div key={category} className='toolkit-category-block'>
+                        <h3 className='toolkit-category-title'>
+                            <span>{getCategoryTranslation(category)}</span>
+                            <span className='toolkit-count-badge'>{skills.length}</span>
+                        </h3>
                         <div className='toolkit-skills'>
                             {skills.map((skill, index) => (
-                                <span key={index} className='skill-tag' title={skill.name}>
-                                    {skill.icon}
-                                </span>
+                                <div key={index} className='skill-tag-wrapper'>
+                                    <div className='skill-tag' title={skill.name}>
+                                        {skill.icon}
+                                    </div>
+                                    <span className='skill-tag-name'>{skill.name}</span>
+                                </div>
                             ))}
                         </div>
                     </div>
                 ))}
             </div>
-        </div>
+        </section>
     )
 }
 
@@ -296,18 +388,30 @@ function Projects() {
     }>;
 
     return (
-        <div className='projects-container' id="projects">
-            <h2>{t('projects.title')}</h2>
-            <hr className='divider-line' />
-            <div className='projects-cards-grid'>
+        <section className='projects-container' id="projects">
+            <div className='section-heading-wrapper reveal-init'>
+                <span className='section-tag'>Showcase</span>
+                <h2 className='section-title'>{t('projects.title')}</h2>
+                <div className='section-divider' />
+            </div>
+            
+            <div className='projects-cards-grid reveal-init'>
                 {projects.map((project, index) => (
                     <div key={index} className='project-card'>
-                        <h3>{project.title}</h3>
-                        <p>{project.description}</p>
+                        <div className='project-card-top'>
+                            <div className='project-badge-pill'>
+                                <span>Project #{index + 1}</span>
+                            </div>
+                            <span className='project-hover-arrow'>
+                                <HiOutlineArrowUpRight />
+                            </span>
+                        </div>
+                        <h3 className='project-card-title'>{project.title}</h3>
+                        <p className='project-card-desc'>{project.description}</p>
                     </div>
                 ))}
             </div>
-        </div>
+        </section>
     )
 }
 
@@ -332,7 +436,6 @@ function Footer() {
         };
 
         document.addEventListener('keydown', onKeyDown);
-
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
 
@@ -382,19 +485,31 @@ function Footer() {
     }
 
     return (
-        <div className='footer-content' id="contact">
-            <h2>{t('footer.title')}</h2>
-            <p>Email: pang.jpsoen@gmail.com | Phone: +855 78 685 747</p>
+        <div className='footer-inner reveal-init'>
+            <div className='footer-badge'>
+                <HiOutlineGlobeAlt className='globe-icon' />
+                <span>Let's collaborate</span>
+            </div>
+            <h2 className='footer-heading'>{t('footer.title')}</h2>
+            <p className='footer-contact-info'>
+                <span>Email: <a href="mailto:pang.jpsoen@gmail.com">pang.jpsoen@gmail.com</a></span>
+                <span className='footer-info-dot'>&bull;</span>
+                <span>Phone: <a href="tel:+85578685747">+855 78 685 747</a></span>
+            </p>
 
-            <div className='button-container'>
+            <div className='footer-action-buttons'>
                 <button
-                    className='contact-toggle'
-                    onClick={() => setIsFormVisible(!isFormVisible)}
+                    className='btn-primary'
+                    onClick={() => setIsFormVisible(true)}
                 >
-                    {isFormVisible ? t('footer.closeForm') : t('footer.contact')}
+                    <HiOutlineEnvelope className='btn-icon' />
+                    <span>{t('footer.contact')}</span>
                 </button>
 
-                <button onClick={() => viewCV()} className='contact-toggle'>{t('footer.viewCV')}</button>
+                <button onClick={() => viewCV()} className='btn-secondary'>
+                    <HiOutlineDocumentText className='btn-icon' />
+                    <span>{t('footer.viewCV')}</span>
+                </button>
             </div>
 
             {isFormVisible && createPortal(
@@ -410,18 +525,18 @@ function Footer() {
                         aria-label='Contact form'
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <span
+                        <button
                             className='contact-modal-close'
                             onClick={() => setIsFormVisible(false)}
-                            role='button'
-                            tabIndex={0}
-                            aria-label='Close'
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') setIsFormVisible(false);
-                            }}
+                            aria-label='Close modal'
                         >
                             ✕
-                        </span>
+                        </button>
+
+                        <div className='modal-header'>
+                            <h3>{t('footer.contact')}</h3>
+                            <p>Send a direct inquiry or message</p>
+                        </div>
 
                         <form className='contact-form' onSubmit={handleSubmit}>
                             <div className='form-row'>
@@ -452,10 +567,11 @@ function Footer() {
                                     value={message}
                                     onChange={(e) => setMessage(e.target.value)}
                                     placeholder={t('footer.placeholder')}
+                                    rows={4}
                                     required
                                 />
                             </div>
-                            {/* Honeypot field */}
+                            {/* Honeypot */}
                             <input
                                 type="text"
                                 name="website_confirm"
@@ -465,7 +581,7 @@ function Footer() {
                                 tabIndex={-1}
                                 autoComplete="off"
                             />
-                            <button type="submit" disabled={isSending}>
+                            <button type="submit" className='btn-submit' disabled={isSending}>
                                 {isSending ? t('footer.sending') : t('footer.send')}
                             </button>
                             {sendError && <p className='contact-form-error'>{t('footer.error')}</p>}
@@ -478,6 +594,5 @@ function Footer() {
         </div>
     )
 }
-
 
 export default Home

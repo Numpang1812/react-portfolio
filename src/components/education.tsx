@@ -1,5 +1,6 @@
 import './education.css'
 import { useTranslation } from 'react-i18next'
+import { HiAcademicCap, HiCalendar } from 'react-icons/hi2'
 
 function Education() {
     const { t } = useTranslation();
@@ -12,21 +13,35 @@ function Education() {
     }>;
 
     return (
-        <div className='education-container' id="education">
-            <h3>{t('education.title')}</h3>
+        <section className='education-container' id="education">
+            <div className='section-heading-wrapper reveal-init'>
+                <span className='section-tag'>Background</span>
+                <h2 className='section-title'>{t('education.title')}</h2>
+                <div className='section-divider' />
+            </div>
             <div className='education-cards-container'>
                 {education.map((edu, index) => (
-                    <div key={index} className='education-card'>
-                        <div className='education-title'>
-                            <h3>{edu.institution}</h3>
-                            <small>{edu.degree}</small>
-                            <span className='education-period'>{edu.period}</span>
+                    <div key={index} className={`education-card reveal-init stagger-${index + 1}`}>
+                        <div className='education-header'>
+                            <div className='education-icon-badge'>
+                                <HiAcademicCap />
+                            </div>
+                            <div className='education-title'>
+                                <div className='education-topline'>
+                                    <h3>{edu.institution}</h3>
+                                    <span className='education-period'>
+                                        <HiCalendar className="period-icon" />
+                                        {edu.period}
+                                    </span>
+                                </div>
+                                <small>{edu.degree}</small>
+                            </div>
                         </div>
                         <p className="education-desc">{edu.description}</p>
                     </div>
                 ))}
             </div>
-        </div>
+        </section>
     )
 }
 
