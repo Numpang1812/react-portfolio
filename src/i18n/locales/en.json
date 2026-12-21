@@ -41,6 +41,18 @@
         "title": "BacII Exam Observer / Invigilator",
         "period": "August 2026",
         "description": "Appointed as an official ACU observer for the 2026 BacII National High School Examinations. Supervised exam invigilators to ensure integrity, compliance with national regulations, and prepared comprehensive daily incident reports."
+      },
+      {
+        "company": "KhmerSabai",
+        "title": "Junior Developer",
+        "period": "August 2026 - Present",
+        "description": "Contribute to the KhmerSabai mobile app, which lets users buy tickets and discover tourist attractions in Phnom Penh."
+      },
+      {
+        "company": "MVU-UME Election System",
+        "title": "Solo Project Developer",
+        "period": "December 2026",
+        "description": "Independently developed the MVU-UME Election System as a one-time project."
       }
     ]
   },
