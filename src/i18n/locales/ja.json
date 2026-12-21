@@ -86,40 +86,252 @@
   },
   "projects": {
     "title": "開発したプロジェクト:",
-    "items": [
-      {
-        "title": "Property Mart",
-        "description": "地元銀行の内部使用向けにNode.jsで構築された不動産リストeコマースウェブサイト"
+    "previousProject": "前のプロジェクト",
+    "nextProject": "次のプロジェクト",
+    "slidePosition": "{{current}} / {{total}}",
+    "roleLabel": "役割",
+    "stackLabel": "技術スタック",
+    "groups": {
+      "professional": {
+        "title": "業務プロジェクト",
+        "note": "業務プロジェクトの一部は公開できません。",
+        "items": [
+          {
+            "title": "KhmerSabai",
+            "description": "カンボジアを訪れる旅行者向けの多言語アプリ。観光施設のチケット購入、ツアー予約、地元のお店の地図を一つにまとめています。",
+            "url": "https://khmersabai.com",
+            "role": "ジュニア開発者",
+            "groupedStack": true,
+            "stack": [
+              {
+                "label": "モバイルアプリ",
+                "tools": [
+                  "Expo 57",
+                  "React Native 0.86",
+                  "TypeScript",
+                  "ACLEDA ToanchetPayment",
+                  "KHQR",
+                  "Sentry"
+                ]
+              },
+              {
+                "label": "バックエンド",
+                "tools": [
+                  "Firebase Functions",
+                  "Node.js 22",
+                  "Firestore",
+                  "Cloudflare R2"
+                ]
+              },
+              {
+                "label": "管理画面",
+                "tools": [
+                  "Laravel 12",
+                  "PHP 8.2+",
+                  "React 19",
+                  "MySQL 8.4"
+                ]
+              },
+              {
+                "label": "ウェブサイト",
+                "tools": [
+                  "Astro 7",
+                  "Tailwind CSS 4",
+                  "Firebase Hosting"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Property Mart",
+            "description": "地元銀行の内部使用向けにNode.jsで構築された不動産リストeコマースウェブサイト",
+            "role": "単独開発担当",
+            "stack": [
+              {
+                "label": "フロントエンド",
+                "tools": [
+                  "HTML",
+                  "CSS",
+                  "Vanilla JavaScript"
+                ]
+              },
+              {
+                "label": "バックエンド",
+                "tools": [
+                  "Node.js",
+                  "Express"
+                ]
+              },
+              {
+                "label": "データベース",
+                "tools": [
+                  "MongoDB",
+                  "Mongoose"
+                ]
+              },
+              {
+                "label": "画像アップロード",
+                "tools": [
+                  "AWS S3",
+                  "AWS SDK",
+                  "Multer",
+                  "multer-s3"
+                ]
+              },
+              {
+                "label": "ミドルウェア",
+                "tools": [
+                  "CORS",
+                  "dotenv",
+                  "Express Rate Limit"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Funeral Management System",
+            "description": "NextMakeのためにLaravelでWebアプリケーションとして構築された葬儀管理システム",
+            "role": "ジュニア開発者",
+            "stack": [
+              {
+                "label": "バックエンド",
+                "tools": [
+                  "PHP 8.2+",
+                  "Laravel 12",
+                  "Blade",
+                  "Eloquent"
+                ]
+              },
+              {
+                "label": "フロントエンド",
+                "tools": [
+                  "Bootstrap 5",
+                  "Custom CSS",
+                  "JavaScript",
+                  "jQuery"
+                ]
+              },
+              {
+                "label": "ビルドツール",
+                "tools": [
+                  "Vite 7",
+                  "Tailwind CSS 4"
+                ]
+              },
+              {
+                "label": "PDF生成",
+                "tools": [
+                  "mPDF 8.2"
+                ]
+              },
+              {
+                "label": "データベース",
+                "tools": [
+                  "SQLite (既定)",
+                  "MySQL"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "NextTalent",
+            "description": "日本の企業が、Japanese IT Pathway Programに参加するAUPPとCADTの学生を探せるサイト。",
+            "role": "チームリーダー兼リード開発者",
+            "groupedStack": true,
+            "stack": [
+              { "label": "フロントエンド", "tools": ["SvelteKit 2", "Svelte 5", "TypeScript 6", "Tailwind CSS 4", "Chart.js 4.5"] },
+              { "label": "基盤・データ", "tools": ["Cloudflare Workers", "Cloudflare D1", "Drizzle ORM 0.45.2", "Better Auth 1.6.11", "Google OAuth"] },
+              { "label": "外部連携", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
+              { "label": "開発ツール", "tools": ["pnpm 10.28.0", "Vitest 4", "Playwright 1.60", "ESLint 9", "Prettier 3", "CSpell 10", "Lefthook 2"] }
+            ]
+          },
+          {
+            "title": "MVU Election Website",
+            "description": "単発のプロジェクトとして一人で開発した選挙用ウェブサイト。",
+            "url": "https://mvuelection.vercel.app",
+            "role": "リード開発者",
+            "stack": [
+              { "label": "フロントエンド", "tools": ["React 19", "Vite", "Tailwind CSS 4", "React Router", "Lucide"] },
+              { "label": "バックエンド", "tools": ["Node.js", "Express 5", "Server-Sent Events (リアルタイム集計)"] },
+              { "label": "データベース", "tools": ["Turso/libSQL", "SQLite (ローカルの代替)"] },
+              { "label": "言語", "tools": ["JavaScript (ES modules)"] },
+              { "label": "デプロイ", "tools": ["Vercel"] }
+            ]
+          },
+          {
+            "title": "Fukoren",
+            "description": "大阪の子ども会向けに会員情報を管理するWebシステム。",
+            "role": "チームリーダー兼開発者",
+            "groupedStack": true,
+            "stack": [
+              { "label": "アプリケーション", "tools": ["PHP 8.1 (ローカル)", "Slim 4", "PHP-DI", "Monolog", "Twig"] },
+              { "label": "データベース", "tools": ["MySQL 5.7", "MariaDB 10.6 (代替)", "Doctrine ORM", "Doctrine DBAL"] },
+              { "label": "インフラ", "tools": ["Apache 2.4", "Docker", "Docker Compose", "Postfix", "phpMyAdmin"] },
+              { "label": "ライブラリ", "tools": ["PHPMailer", "Dompdf", "mPDF", "Symfony Console", "Symfony Cache"] }
+            ]
+          }
+        ]
       },
-      {
-        "title": "Admin Management System",
-        "description": "NextMakeのためにLaravelでWebアプリケーションとして構築された葬儀管理システム"
+      "side": {
+        "title": "個人プロジェクト",
+        "items": [
+          {
+            "title": "Game Portfolio",
+            "description": "Three.jsでRPGゲームとして構築された私の個人ポートフォリオウェブサイト",
+            "url": "https://numpang1812.github.io/game-portfolio/index.html"
+          },
+          {
+            "title": "SmartCharge KH",
+            "description": "Flutterで構築されたプノンペンの充電スタンドを検索するためのモバイルアプリケーション"
+          },
+          {
+            "title": "Sudoku Solver",
+            "description": "Javaで構築された数独ソルバーウェブアプリケーション",
+            "url": "https://sudoku-solver-f6gk.onrender.com"
+          },
+          {
+            "title": "Pigeon",
+            "description": "SvelteKitで構築されたTwitterのようなソーシャルメディアウェブアプリケーション",
+            "url": "https://pigeon-sm.vercel.app"
+          },
+          {
+            "title": "Nihongo Quiz!",
+            "description": "SvelteKitで構築された日本語クイズゲームウェブアプリケーション",
+            "url": "https://quiz-game-app-liard.vercel.app"
+          },
+          {
+            "title": "Cambodia Lifestyle Comparison Archive",
+            "description": "世代を超えて体験談を共有し、カンボジアの昔と今の暮らしを比較できるWebプラットフォーム。"
+          },
+          {
+            "title": "KatJerngOt AI",
+            "description": "CDCのデータで学習し、短い質問票から糖尿病や前糖尿病のリスクを推定するAIモデル。"
+          },
+          {
+            "title": "WebSecure?",
+            "description": "Webサイトの一般的な脆弱性を確認し、セキュリティをスコアで示すツール。"
+          }
+        ]
       },
-      {
-        "title": "Julvry",
-        "description": "大学プロジェクトのためにHTML5とTailwindで構築された宝石eコマースウェブサイト"
-      },
-      {
-        "title": "Game Portfolio",
-        "description": "Three.jsでRPGゲームとして構築された私の個人ポートフォリオウェブサイト"
-      },
-      {
-        "title": "SmartCharge KH",
-        "description": "Flutterで構築されたプノンペンの充電スタンドを検索するためのモバイルアプリケーション"
-      },
-      {
-        "title": "Sudoku Solver",
-        "description": "Javaで構築された数独ソルバーウェブアプリケーション"
-      },
-      {
-        "title": "Pigeon",
-        "description": "SvelteKitで構築されたTwitterのようなソーシャルメディアウェブアプリケーション"
-      },
-      {
-        "title": "Quiz Nihongo!",
-        "description": "SvelteKitで構築された日本語クイズゲームウェブアプリケーション"
+      "collaboration": {
+        "title": "共同開発プロジェクト",
+        "items": [
+          {
+            "title": "Dual-Script Khmer ASR",
+            "description": "ローマ字表記のクメール語をクメール文字に変換し、音声入力にも対応するAIキーボード。"
+          },
+          {
+            "title": "CBVS",
+            "description": "大学プロジェクトのためにHTML5とTailwindで構築された宝石eコマースウェブサイト",
+            "url": "https://lychingkong.github.io/Web1-Final-Project/"
+          },
+          {
+            "title": "HashCracker",
+            "description": "5,500万件の単語リストを使ってパスワードハッシュを照合するBashスクリプト。"
+          }
+        ]
       }
-    ]
+    }
   },
   "footer": {
     "title": "連絡先",

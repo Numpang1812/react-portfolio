@@ -86,40 +86,252 @@
   },
   "projects": {
     "title": "គម្រោងដែលខ្ញុំបានធ្វើ:",
-    "items": [
-      {
-        "title": "Property Mart",
-        "description": "គេហទំព័រសម្រាប់លក់ទៅលើអចលនទ្រព្យដែលបង្កើតដោយ Node.js សម្រាប់ការប្រើប្រាស់ក្នុងធនាគារមួយ"
+    "previousProject": "គម្រោងមុន",
+    "nextProject": "គម្រោងបន្ទាប់",
+    "slidePosition": "{{current}} / {{total}}",
+    "roleLabel": "តួនាទី",
+    "stackLabel": "បច្ចេកវិទ្យា",
+    "groups": {
+      "professional": {
+        "title": "គម្រោងការងារ",
+        "note": "គម្រោងការងារមួយចំនួនមិនអាចបង្ហាញជាសាធារណៈបានទេ។",
+        "items": [
+          {
+            "title": "KhmerSabai",
+            "description": "កម្មវិធីទេសចរណ៍ពហុភាសាសម្រាប់ភ្ញៀវទេសចរនៅកម្ពុជា ដែលរួមបញ្ចូលការទិញសំបុត្រចូលតំបន់ទេសចរណ៍ ការកក់ដំណើរកម្សាន្ត និងផែនទីហាងក្នុងស្រុកនៅកន្លែងតែមួយ។",
+            "url": "https://khmersabai.com",
+            "role": "អ្នកអភិវឌ្ឍកម្មវិធីកម្រិតដំបូង",
+            "groupedStack": true,
+            "stack": [
+              {
+                "label": "កម្មវិធីទូរស័ព្ទ",
+                "tools": [
+                  "Expo 57",
+                  "React Native 0.86",
+                  "TypeScript",
+                  "ACLEDA ToanchetPayment",
+                  "KHQR",
+                  "Sentry"
+                ]
+              },
+              {
+                "label": "ផ្នែកខាងក្រោយ",
+                "tools": [
+                  "Firebase Functions",
+                  "Node.js 22",
+                  "Firestore",
+                  "Cloudflare R2"
+                ]
+              },
+              {
+                "label": "ផ្ទាំងគ្រប់គ្រង",
+                "tools": [
+                  "Laravel 12",
+                  "PHP 8.2+",
+                  "React 19",
+                  "MySQL 8.4"
+                ]
+              },
+              {
+                "label": "គេហទំព័រ",
+                "tools": [
+                  "Astro 7",
+                  "Tailwind CSS 4",
+                  "Firebase Hosting"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Property Mart",
+            "description": "គេហទំព័រសម្រាប់លក់ទៅលើអចលនទ្រព្យដែលបង្កើតដោយ Node.js សម្រាប់ការប្រើប្រាស់ក្នុងធនាគារមួយ",
+            "role": "អ្នកអភិវឌ្ឍតែម្នាក់ឯង",
+            "stack": [
+              {
+                "label": "ផ្នែកខាងមុខ",
+                "tools": [
+                  "HTML",
+                  "CSS",
+                  "Vanilla JavaScript"
+                ]
+              },
+              {
+                "label": "ផ្នែកខាងក្រោយ",
+                "tools": [
+                  "Node.js",
+                  "Express"
+                ]
+              },
+              {
+                "label": "មូលដ្ឋានទិន្នន័យ",
+                "tools": [
+                  "MongoDB",
+                  "Mongoose"
+                ]
+              },
+              {
+                "label": "ការបង្ហោះរូបភាព",
+                "tools": [
+                  "AWS S3",
+                  "AWS SDK",
+                  "Multer",
+                  "multer-s3"
+                ]
+              },
+              {
+                "label": "Middleware",
+                "tools": [
+                  "CORS",
+                  "dotenv",
+                  "Express Rate Limit"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Funeral Management System",
+            "description": "ប្រព័ន្ធគ្រប់គ្រងការៀបចំបុណ្យសពដែលបង្កើតជាកម្មវិធីបណ្តាញដោយ Laravel សម្រាប់ក្រុមហ៊ុន​ជប៉ុន NextMake",
+            "role": "អ្នកអភិវឌ្ឍកម្មវិធីកម្រិតដំបូង",
+            "stack": [
+              {
+                "label": "ផ្នែកខាងក្រោយ",
+                "tools": [
+                  "PHP 8.2+",
+                  "Laravel 12",
+                  "Blade",
+                  "Eloquent"
+                ]
+              },
+              {
+                "label": "ផ្នែកខាងមុខ",
+                "tools": [
+                  "Bootstrap 5",
+                  "Custom CSS",
+                  "JavaScript",
+                  "jQuery"
+                ]
+              },
+              {
+                "label": "ឧបករណ៍បង្កើតកម្មវិធី",
+                "tools": [
+                  "Vite 7",
+                  "Tailwind CSS 4"
+                ]
+              },
+              {
+                "label": "ការបង្កើត PDF",
+                "tools": [
+                  "mPDF 8.2"
+                ]
+              },
+              {
+                "label": "មូលដ្ឋានទិន្នន័យ",
+                "tools": [
+                  "SQLite (លំនាំដើម)",
+                  "MySQL"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "NextTalent",
+            "description": "ជួយនិយោជកនៅជប៉ុនស្វែងរកនិស្សិត AUPP និង CADT ដែលចូលរួមក្នុងកម្មវិធី Japanese IT Pathway Program។",
+            "role": "ប្រធានក្រុម និងអ្នកអភិវឌ្ឍន៍ដឹកនាំ",
+            "groupedStack": true,
+            "stack": [
+              { "label": "ផ្នែកខាងមុខ", "tools": ["SvelteKit 2", "Svelte 5", "TypeScript 6", "Tailwind CSS 4", "Chart.js 4.5"] },
+              { "label": "ហេដ្ឋារចនាសម្ព័ន្ធ និងទិន្នន័យ", "tools": ["Cloudflare Workers", "Cloudflare D1", "Drizzle ORM 0.45.2", "Better Auth 1.6.11", "Google OAuth"] },
+              { "label": "ការរួមបញ្ចូលសេវាកម្ម", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
+              { "label": "ឧបករណ៍អភិវឌ្ឍន៍", "tools": ["pnpm 10.28.0", "Vitest 4", "Playwright 1.60", "ESLint 9", "Prettier 3", "CSpell 10", "Lefthook 2"] }
+            ]
+          },
+          {
+            "title": "MVU Election Website",
+            "description": "គេហទំព័របោះឆ្នោតដែលបានអភិវឌ្ឍដោយខ្លួនឯង ជាគម្រោងដែលអនុវត្តតែម្តង។",
+            "url": "https://mvuelection.vercel.app",
+            "role": "អ្នកអភិវឌ្ឍន៍ដឹកនាំ",
+            "stack": [
+              { "label": "ផ្នែកខាងមុខ", "tools": ["React 19", "Vite", "Tailwind CSS 4", "React Router", "Lucide"] },
+              { "label": "ផ្នែកខាងក្រោយ", "tools": ["Node.js", "Express 5", "Server-Sent Events (លទ្ធផលផ្ទាល់)"] },
+              { "label": "មូលដ្ឋានទិន្នន័យ", "tools": ["Turso/libSQL", "SQLite (ជម្រើសបម្រុងក្នុងម៉ាស៊ីន)"] },
+              { "label": "ភាសា", "tools": ["JavaScript (ES modules)"] },
+              { "label": "ការដាក់ឱ្យដំណើរការ", "tools": ["Vercel"] }
+            ]
+          },
+          {
+            "title": "Fukoren",
+            "description": "ប្រព័ន្ធគ្រប់គ្រងសមាជិកភាពតាមគេហទំព័រសម្រាប់សមាគមកុមារនៅទីក្រុងអូសាកា។",
+            "role": "ប្រធានក្រុម និងអ្នកអភិវឌ្ឍន៍",
+            "groupedStack": true,
+            "stack": [
+              { "label": "កម្មវិធី", "tools": ["PHP 8.1 (ក្នុងម៉ាស៊ីន)", "Slim 4", "PHP-DI", "Monolog", "Twig"] },
+              { "label": "មូលដ្ឋានទិន្នន័យ", "tools": ["MySQL 5.7", "MariaDB 10.6 (ជម្រើស)", "Doctrine ORM", "Doctrine DBAL"] },
+              { "label": "ហេដ្ឋារចនាសម្ព័ន្ធ", "tools": ["Apache 2.4", "Docker", "Docker Compose", "Postfix", "phpMyAdmin"] },
+              { "label": "បណ្ណាល័យ", "tools": ["PHPMailer", "Dompdf", "mPDF", "Symfony Console", "Symfony Cache"] }
+            ]
+          }
+        ]
       },
-      {
-        "title": "Admin Management System",
-        "description": "ប្រព័ន្ធគ្រប់គ្រងការៀបចំបុណ្យសពដែលបង្កើតជាកម្មវិធីបណ្តាញដោយ Laravel សម្រាប់ក្រុមហ៊ុន​ជប៉ុន NextMake"
+      "side": {
+        "title": "គម្រោងផ្ទាល់ខ្លួន",
+        "items": [
+          {
+            "title": "Game Portfolio",
+            "description": "គេហទំព័រព័ត៌មានផ្ទាល់ខ្ញុំដែលបង្កើតក្នុងលក្ខណៈជាហ្គេម RPG ដោយ Three.js",
+            "url": "https://numpang1812.github.io/game-portfolio/index.html"
+          },
+          {
+            "title": "SmartCharge KH",
+            "description": "កម្មវិធីទូរស័ព្ទសម្រាប់ស្វែងរកស្ថានីយ៍សាកថ្មទៅលើរថយន្តអគ្គិសនីនៅភ្នំពេញដែលបង្កើតដោយ Flutter"
+          },
+          {
+            "title": "Sudoku Solver",
+            "description": "កម្មវិធីបណ្តាញសម្រាប់ដោះស្រាយបញ្ហា Sudoku ដែលបង្កើតដោយ Java",
+            "url": "https://sudoku-solver-f6gk.onrender.com"
+          },
+          {
+            "title": "Pigeon",
+            "description": "កម្មវិធីបណ្តាញប្រព័ន្ធផ្សព្វផ្សាយសង្គមដូចជា Twitter ដែលបង្កើតដោយ SvelteKit",
+            "url": "https://pigeon-sm.vercel.app"
+          },
+          {
+            "title": "Nihongo Quiz!",
+            "description": "កម្មវិធីបណ្តាញហ្គេមសួរសន្ទុកភាសាជប៉ុនដែលបង្កើតដោយ SvelteKit",
+            "url": "https://quiz-game-app-liard.vercel.app"
+          },
+          {
+            "title": "Cambodia Lifestyle Comparison Archive",
+            "description": "វេទិកាអនឡាញឱ្យមនុស្សជំនាន់ផ្សេងៗចែករំលែករឿងរ៉ាវ និងប្រៀបធៀបជីវិតនៅកម្ពុជាពីអតីតកាលដល់បច្ចុប្បន្ន។"
+          },
+          {
+            "title": "KatJerngOt AI",
+            "description": "ម៉ូដែល AI ដែលបានបណ្តុះបណ្តាលលើទិន្នន័យ CDC ដើម្បីប៉ាន់ប្រមាណហានិភ័យនៃជំងឺទឹកនោមផ្អែម ឬស្ថានភាពមុនកើតជំងឺទឹកនោមផ្អែម តាមរយៈកម្រងសំណួរខ្លី។"
+          },
+          {
+            "title": "WebSecure?",
+            "description": "ឧបករណ៍ពិនិត្យភាពងាយរងគ្រោះផ្នែកសុវត្ថិភាពទូទៅរបស់គេហទំព័រ និងផ្តល់ពិន្ទុសុវត្ថិភាព។"
+          }
+        ]
       },
-      {
-        "title": "Julvry",
-        "description": "គេហទំព័រ E-Commerce គ្រឿងអលង្ការដែលបង្កើតដោយ HTML5 និង Tailwind សម្រាប់ Project កុ្នងសាកលវិទ្យាល័យ"
-      },
-      {
-        "title": "Game Portfolio",
-        "description": "គេហទំព័រព័ត៌មានផ្ទាល់ខ្ញុំដែលបង្កើតក្នុងលក្ខណៈជាហ្គេម RPG ដោយ Three.js"
-      },
-      {
-        "title": "SmartCharge KH",
-        "description": "កម្មវិធីទូរស័ព្ទសម្រាប់ស្វែងរកស្ថានីយ៍សាកថ្មទៅលើរថយន្តអគ្គិសនីនៅភ្នំពេញដែលបង្កើតដោយ Flutter"
-      },
-      {
-        "title": "Sudoku Solver",
-        "description": "កម្មវិធីបណ្តាញសម្រាប់ដោះស្រាយបញ្ហា Sudoku ដែលបង្កើតដោយ Java"
-      },
-      {
-        "title": "Pigeon",
-        "description": "កម្មវិធីបណ្តាញប្រព័ន្ធផ្សព្វផ្សាយសង្គមដូចជា Twitter ដែលបង្កើតដោយ SvelteKit"
-      },
-      {
-        "title": "Quiz Nihongo!",
-        "description": "កម្មវិធីបណ្តាញហ្គេមសួរសន្ទុកភាសាជប៉ុនដែលបង្កើតដោយ SvelteKit"
+      "collaboration": {
+        "title": "គម្រោងសហការ",
+        "items": [
+          {
+            "title": "Dual-Script Khmer ASR",
+            "description": "ក្តារចុចប្រើ AI ដែលបម្លែងអក្សរខ្មែរសរសេរជាអក្សរឡាតាំងទៅជាអក្សរខ្មែរ និងគាំទ្រការបញ្ចូលអត្ថបទដោយសំឡេង។"
+          },
+          {
+            "title": "CBVS",
+            "description": "គេហទំព័រ E-Commerce គ្រឿងអលង្ការដែលបង្កើតដោយ HTML5 និង Tailwind សម្រាប់ Project កុ្នងសាកលវិទ្យាល័យ",
+            "url": "https://lychingkong.github.io/Web1-Final-Project/"
+          },
+          {
+            "title": "HashCracker",
+            "description": "ស្គ្រីប Bash ដែលផ្ទៀងផ្ទាត់ hash នៃពាក្យសម្ងាត់ជាមួយបញ្ជីពាក្យចំនួន ៥៥ លានធាតុ។"
+          }
+        ]
       }
-    ]
+    }
   },
   "footer": {
     "title": "ទំនាក់ទំនង",

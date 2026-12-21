@@ -26,6 +26,7 @@ import CV from './assets/CV 2026.pdf'
 import { useTheme } from './useTheme'
 import SeasonalParticles from './components/particles'
 import PangGPT from './components/PangGPT'
+import ProjectSlideshow, { type ProjectGroup } from './components/ProjectSlideshow'
 import { useScrollReveal } from './useScrollReveal'
 
 const toolkit = {
@@ -382,33 +383,18 @@ function ToolKit() {
 function Projects() {
     const { t } = useTranslation();
 
-    const projects = t('projects.items', { returnObjects: true }) as Array<{
-        title: string;
-        description: string;
-    }>;
+    const groups = t('projects.groups', { returnObjects: true }) as Record<string, ProjectGroup>;
 
     return (
         <section className='projects-container' id="projects">
             <div className='section-heading-wrapper reveal-init'>
-                <span className='section-tag'>Showcase</span>
                 <h2 className='section-title'>{t('projects.title')}</h2>
                 <div className='section-divider' />
             </div>
-            
-            <div className='projects-cards-grid reveal-init'>
-                {projects.map((project, index) => (
-                    <div key={index} className='project-card'>
-                        <div className='project-card-top'>
-                            <div className='project-badge-pill'>
-                                <span>Project #{index + 1}</span>
-                            </div>
-                            <span className='project-hover-arrow'>
-                                <HiOutlineArrowUpRight />
-                            </span>
-                        </div>
-                        <h3 className='project-card-title'>{project.title}</h3>
-                        <p className='project-card-desc'>{project.description}</p>
-                    </div>
+
+            <div className='projects-groups'>
+                {Object.entries(groups).map(([key, group]) => (
+                    <ProjectSlideshow key={key} id={`projects-${key}`} group={group} />
                 ))}
             </div>
         </section>

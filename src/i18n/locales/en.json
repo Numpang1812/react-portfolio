@@ -86,40 +86,255 @@
   },
   "projects": {
     "title": "Featured Projects:",
-    "items": [
-      {
-        "title": "Property Mart",
-        "description": "Property listing e-commerce website built with Node.js for internal use by a local bank"
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "slidePosition": "{{current}} of {{total}}",
+    "roleLabel": "Role",
+    "stackLabel": "Stack",
+    "groups": {
+      "professional": {
+        "title": "Professional Work",
+        "note": "Some professional projects cannot be shown publicly.",
+        "items": [
+          {
+            "title": "KhmerSabai",
+            "description": "A multilingual travel app for tourists in Cambodia, with attraction tickets, tour booking, and a map of local shops in one place.",
+            "url": "https://khmersabai.com",
+            "role": "Junior Developer",
+            "groupedStack": true,
+            "stack": [
+              {
+                "label": "Mobile App",
+                "tools": [
+                  "Expo 57",
+                  "React Native 0.86",
+                  "TypeScript",
+                  "ACLEDA ToanchetPayment",
+                  "KHQR",
+                  "Sentry"
+                ]
+              },
+              {
+                "label": "Backend",
+                "tools": [
+                  "Firebase Functions",
+                  "Node.js 22",
+                  "Firestore",
+                  "Cloudflare R2"
+                ]
+              },
+              {
+                "label": "Admin",
+                "tools": [
+                  "Laravel 12",
+                  "PHP 8.2+",
+                  "React 19",
+                  "MySQL 8.4"
+                ]
+              },
+              {
+                "label": "Website",
+                "tools": [
+                  "Astro 7",
+                  "Tailwind CSS 4",
+                  "Firebase Hosting"
+                ]
+              }
+            ],
+            "technicalNotes": "Pang worked mainly on the iOS and Android app. Its develop branch uses Expo 57, React Native 0.86 and React 19.2. PR #217 proposes Expo 58, React Native 0.88, React 19.3 and Node.js 26 and is pending. The app uses expo-router, Reanimated, Gesture Handler, bottom-sheet, Firebase Auth, Firestore and Storage, SWR, React Hook Form, Zod, i18next for en/ja/km/zh-CN, react-native-maps, Sentry and Vitest. Payments use ACLEDA ToanchetPayment API and Bakong KHQR. iOS builds through EAS Cloud for TestFlight. Android builds locally with Gradle for Play internal testing. Separate Firebase environments support development and production. The backend uses Firebase Cloud Functions on Node.js 22 with TypeScript, firebase-functions 6, firebase-admin 12 and Firestore in asia-northeast1. It integrates Discord, Telegram, ACLEDA ToanchetPayment API, Bakong KHQR, Resend and Sentry. Admin uses Laravel 12, PHP 8.2+, Sanctum, MySQL 8.4 and Mailpit with Sail. Its frontend uses React 19, Vite 7, React Router 7, TanStack Query, Zustand, Tailwind CSS 4, shadcn/Radix, i18next and @zxing/browser QR scanning. The static Astro 7 website uses Tailwind CSS 4, React and Zod, runs on Firebase Hosting and serves legal pages used by the app. MAP_LIST.json is served from Firebase Storage and shop images are stored in Cloudflare R2. A PostgreSQL map CMS is planned, with Firebase SQL Connect and Supabase under consideration."
+          },
+          {
+            "title": "Property Mart",
+            "description": "Property listing e-commerce website built with Node.js for internal use by a local bank",
+            "role": "Solo Developer",
+            "stack": [
+              {
+                "label": "Frontend",
+                "tools": [
+                  "HTML",
+                  "CSS",
+                  "Vanilla JavaScript"
+                ]
+              },
+              {
+                "label": "Backend",
+                "tools": [
+                  "Node.js",
+                  "Express"
+                ]
+              },
+              {
+                "label": "Database",
+                "tools": [
+                  "MongoDB",
+                  "Mongoose"
+                ]
+              },
+              {
+                "label": "Image uploads",
+                "tools": [
+                  "AWS S3",
+                  "AWS SDK",
+                  "Multer",
+                  "multer-s3"
+                ]
+              },
+              {
+                "label": "Middleware",
+                "tools": [
+                  "CORS",
+                  "dotenv",
+                  "Express Rate Limit"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Funeral Management System",
+            "description": "A funeral management system built as a web application with Laravel for NextMake",
+            "role": "Junior Developer",
+            "stack": [
+              {
+                "label": "Backend",
+                "tools": [
+                  "PHP 8.2+",
+                  "Laravel 12",
+                  "Blade",
+                  "Eloquent"
+                ]
+              },
+              {
+                "label": "Frontend",
+                "tools": [
+                  "Bootstrap 5",
+                  "Custom CSS",
+                  "JavaScript",
+                  "jQuery"
+                ]
+              },
+              {
+                "label": "Build tools",
+                "tools": [
+                  "Vite 7",
+                  "Tailwind CSS 4"
+                ]
+              },
+              {
+                "label": "PDF generation",
+                "tools": [
+                  "mPDF 8.2"
+                ]
+              },
+              {
+                "label": "Database",
+                "tools": [
+                  "SQLite (default)",
+                  "MySQL"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "NextTalent",
+            "description": "Helps employers in Japan find AUPP and CADT students in the Japanese IT Pathway Program.",
+            "role": "Team Leader and Lead Developer",
+            "groupedStack": true,
+            "stack": [
+              { "label": "Frontend", "tools": ["SvelteKit 2", "Svelte 5", "TypeScript 6", "Tailwind CSS 4", "Chart.js 4.5"] },
+              { "label": "Platform and Data", "tools": ["Cloudflare Workers", "Cloudflare D1", "Drizzle ORM 0.45.2", "Better Auth 1.6.11", "Google OAuth"] },
+              { "label": "Integrations", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
+              { "label": "Developer Tools", "tools": ["pnpm 10.28.0", "Vitest 4", "Playwright 1.60", "ESLint 9", "Prettier 3", "CSpell 10", "Lefthook 2"] }
+            ],
+            "technicalNotes": "Hosted on Cloudflare Workers through @sveltejs/adapter-cloudflare. Cloudflare D1 uses Drizzle ORM and Better Auth handles Google OAuth. Charts use svelte5-chartjs with Chart.js. Google Drive and Sheets are accessed through their APIs. Candidate photo uploads use Cloudinary. The app uses an in-memory TTL cache and custom Japanese-language form validation. Vitest runs unit tests and Playwright runs end-to-end tests."
+          },
+          {
+            "title": "MVU Election Website",
+            "description": "An election website developed independently as a one-time project.",
+            "url": "https://mvuelection.vercel.app",
+            "role": "Lead Developer",
+            "stack": [
+              { "label": "Frontend", "tools": ["React 19", "Vite", "Tailwind CSS 4", "React Router", "Lucide"] },
+              { "label": "Backend", "tools": ["Node.js", "Express 5", "Server-Sent Events (live results)"] },
+              { "label": "Database", "tools": ["Turso/libSQL", "SQLite (local fallback)"] },
+              { "label": "Language", "tools": ["JavaScript (ES modules)"] },
+              { "label": "Deployment", "tools": ["Vercel"] }
+            ]
+          },
+          {
+            "title": "Fukoren",
+            "description": "A web system for managing membership in a children’s association in Osaka.",
+            "role": "Team Leader and Developer",
+            "groupedStack": true,
+            "stack": [
+              { "label": "Application", "tools": ["PHP 8.1 (local)", "Slim 4", "PHP-DI", "Monolog", "Twig"] },
+              { "label": "Database", "tools": ["MySQL 5.7", "MariaDB 10.6 (alternative)", "Doctrine ORM", "Doctrine DBAL"] },
+              { "label": "Infrastructure", "tools": ["Apache 2.4", "Docker", "Docker Compose", "Postfix", "phpMyAdmin"] },
+              { "label": "Libraries", "tools": ["PHPMailer", "Dompdf", "mPDF", "Symfony Console", "Symfony Cache"] }
+            ],
+            "technicalNotes": "Fukoren uses PHP 8.1 locally with Slim 4, PHP-DI and Monolog. Twig renders HTML on the server. Doctrine ORM and DBAL handle access to MySQL 5.7, with MariaDB 10.6 as an alternative. Apache 2.4 runs with Docker and Docker Compose. Postfix and PHPMailer handle mail, phpMyAdmin supports database administration, Dompdf and mPDF generate PDFs, and Symfony provides Console and Cache."
+          }
+        ]
       },
-      {
-        "title": "Admin Management System",
-        "description": "A funeral management system built as a web application with Laravel for NextMake"
+      "side": {
+        "title": "Personal Side Projects",
+        "items": [
+          {
+            "title": "Game Portfolio",
+            "description": "My personal portfolio website built as an RPG game with Three.js",
+            "url": "https://numpang1812.github.io/game-portfolio/index.html"
+          },
+          {
+            "title": "SmartCharge KH",
+            "description": "A mobile application for locating charging stations in Phnom Penh built with Flutter"
+          },
+          {
+            "title": "Sudoku Solver",
+            "description": "A sudoku solver web application built with Java",
+            "url": "https://sudoku-solver-f6gk.onrender.com"
+          },
+          {
+            "title": "Pigeon",
+            "description": "A social media web application like Twitter built with SvelteKit",
+            "url": "https://pigeon-sm.vercel.app"
+          },
+          {
+            "title": "Nihongo Quiz!",
+            "description": "A Japanese quiz game web application built with SvelteKit",
+            "url": "https://quiz-game-app-liard.vercel.app"
+          },
+          {
+            "title": "Cambodia Lifestyle Comparison Archive",
+            "description": "A platform for people across generations to share stories and compare life in Cambodia, past and present."
+          },
+          {
+            "title": "KatJerngOt AI",
+            "description": "An AI model trained on CDC data that uses a short questionnaire to estimate diabetes or prediabetes risk."
+          },
+          {
+            "title": "WebSecure?",
+            "description": "Checks websites for common vulnerabilities and provides a security score."
+          }
+        ]
       },
-      {
-        "title": "Julvry",
-        "description": "A jewelry e-commerce website built with HTML5 and Tailwind for a university project"
-      },
-      {
-        "title": "Game Portfolio",
-        "description": "My personal portfolio website built as an RPG game with Three.js"
-      },
-      {
-        "title": "SmartCharge KH",
-        "description": "A mobile application for locating charging stations in Phnom Penh built with Flutter"
-      },
-      {
-        "title": "Sudoku Solver",
-        "description": "A sudoku solver web application built with Java"
-      },
-      {
-        "title": "Pigeon",
-        "description": "A social media web application like Twitter built with SvelteKit"
-      },
-      {
-        "title": "Quiz Nihongo!",
-        "description": "A Japanese quiz game web application built with SvelteKit"
+      "collaboration": {
+        "title": "Collaboration Projects",
+        "items": [
+          {
+            "title": "Dual-Script Khmer ASR",
+            "description": "An AI-powered keyboard that converts romanized Khmer to Khmer script and supports voice input."
+          },
+          {
+            "title": "CBVS",
+            "description": "A jewelry e-commerce website built with HTML5 and Tailwind for a university project",
+            "url": "https://lychingkong.github.io/Web1-Final-Project/"
+          },
+          {
+            "title": "HashCracker",
+            "description": "A Bash script that tests password hashes against a 55-million-entry wordlist."
+          }
+        ]
       }
-    ]
+    }
   },
   "footer": {
     "title": "Connect with me",
