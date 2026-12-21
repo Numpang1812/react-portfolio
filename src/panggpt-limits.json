@@ -1,0 +1,5 @@
+{
+  "maxMessageLength": 1000,
+  "maxHistoryTurns": 3,
+  "maxRequestBytes": 18432
+}

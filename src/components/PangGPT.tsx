@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'
+import limits from '../panggpt-limits.json'
 import './PangGPT.css'
 
 const chatbotAvatar = '/panggpt.jpg'
@@ -10,6 +11,11 @@ interface Message {
   role: 'user' | 'assistant'
   content: string
   timestamp: Date
+}
+
+interface ChatTurn {
+  user: string
+  assistant: string
 }
 
 /* ── Suggestion chips shown on empty state ─── */
@@ -27,6 +33,7 @@ export default function PangGPT() {
   const [inputValue, setInputValue] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [isWidgetVisible, setIsWidgetVisible] = useState(true)
+  const recentTurns = useRef<ChatTurn[]>([])
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
@@ -72,7 +79,7 @@ export default function PangGPT() {
 
   const sendMessage = async (text: string) => {
     const trimmed = text.trim()
-    if (!trimmed || isLoading) return
+    if (!trimmed || trimmed.length > limits.maxMessageLength || isLoading) return
 
     const userMsg: Message = {
       id: crypto.randomUUID(),
@@ -85,36 +92,42 @@ export default function PangGPT() {
     setInputValue('')
     setIsLoading(true)
 
+    let reply: string
     try {
+      const history = recentTurns.current.slice()
+      const encoder = new TextEncoder()
+      let body = JSON.stringify({ message: trimmed, history })
+      while (history.length && encoder.encode(body).length > limits.maxRequestBytes) {
+        history.shift()
+        body = JSON.stringify({ message: trimmed, history })
+      }
       const res = await fetch('/api/panggpt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: trimmed }),
+        body,
       })
 
       const data = await res.json().catch(() => null)
-      const reply = data?.reply ?? "Hmm, I couldn't process that. Try again?"
-
-      const assistantMsg: Message = {
-        id: crypto.randomUUID(),
-        role: 'assistant',
-        content: reply,
-        timestamp: new Date(),
+      if (res.ok && data?.ok && typeof data.reply === 'string' && data.reply.trim()) {
+        reply = data.reply
+        recentTurns.current = [...recentTurns.current, { user: trimmed, assistant: reply }].slice(-limits.maxHistoryTurns)
+      } else if (res.status === 429) {
+        reply = 'Too many messages for now. Try again later.'
+      } else {
+        reply = "Hmm, I couldn't get a reply. Try again?"
       }
-      setMessages(prev => [...prev, assistantMsg])
     } catch {
-      setMessages(prev => [
-        ...prev,
-        {
-          id: crypto.randomUUID(),
-          role: 'assistant',
-          content: "Sorry, I'm having trouble connecting right now. Please try again later!",
-          timestamp: new Date(),
-        },
-      ])
-    } finally {
-      setIsLoading(false)
+      reply = "I'm having trouble connecting right now. Try again in a bit."
     }
+
+    const assistantMsg: Message = {
+      id: crypto.randomUUID(),
+      role: 'assistant',
+      content: reply,
+      timestamp: new Date(),
+    }
+    setMessages(prev => [...prev, assistantMsg])
+    setIsLoading(false)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -265,6 +278,7 @@ export default function PangGPT() {
                 onKeyDown={handleKeyDown}
                 placeholder="Ask me something…"
                 rows={1}
+                maxLength={limits.maxMessageLength}
                 disabled={isLoading}
                 aria-label="Chat input"
               />

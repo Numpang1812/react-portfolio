@@ -14,19 +14,23 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
    - `npm install`
 
-3. Run the API server (Telegram sender):
-
-   - `npm run dev:api`
-
-4. Run the Vite app in a separate terminal:
-
-   - `npm run dev`
+3. Run `npm run dev` to start Vite and the API server together.
 
 Notes:
 
 - The frontend calls `POST /api/contact`.
 - In development, Vite proxies `/api/*` to `http://localhost:5174`.
 - Do not commit your `.env` (it contains your bot token).
+
+## PangGPT
+
+Set `OPENROUTER_API_KEY` for OpenRouter, `GEMINI_CHATBOT_API` for Gemini, or both. Set the same values in the Vercel project's environment for production. Existing `CHATBOT_MODEL_API` values still work. See `.env.example` for the default model IDs and override names.
+
+OpenRouter runs first when configured. Gemini is the fallback when its key is set. An OpenRouter-only setup uses `CHATBOT_MODEL_B` as its fallback. Each model attempt has a 7.5-second deadline.
+
+`PANGGPT_MAX_OUTPUT_TOKENS` defaults to 768 per model attempt and accepts integers from 64 to 2,048. The latest message can be up to 1,000 characters. The server keeps up to three recent exchanges and drops the oldest exchanges first to fit a 12,000-byte input text budget, including the system prompt. Providers count input tokens with their own tokenizers.
+
+Each API instance allows 30 chat requests per IP per hour. For a rate limit across Vercel instances, configure a [Vercel Firewall rate limit](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) for `POST /api/panggpt`.
 
 Currently, two official plugins are available:
 
