@@ -80,6 +80,7 @@
     "databases": "データベース",
     "devOps": "DevOps",
     "cloudServices": "クラウドサービス",
+    "apiIntegrations": "API連携",
     "authenticationServices": "認証サービス",
     "operatingSystems": "オペレーティングシステム",
     "containers": "コンテナ"
@@ -109,8 +110,7 @@
                   "Expo 57",
                   "React Native 0.86",
                   "TypeScript",
-                  "ACLEDA ToanchetPayment",
-                  "KHQR",
+                  "Gradle",
                   "Sentry"
                 ]
               },
@@ -123,6 +123,7 @@
                   "Cloudflare R2"
                 ]
               },
+              { "label": "API連携", "tools": ["ACLEDA ToanchetPayment", "KHQR", "Discord", "Telegram", "Resend"] },
               {
                 "label": "管理画面",
                 "tools": [
@@ -241,7 +242,7 @@
             "stack": [
               { "label": "フロントエンド", "tools": ["SvelteKit 2", "Svelte 5", "TypeScript 6", "Tailwind CSS 4", "Chart.js 4.5"] },
               { "label": "基盤・データ", "tools": ["Cloudflare Workers", "Cloudflare D1", "Drizzle ORM 0.45.2", "Better Auth 1.6.11", "Google OAuth"] },
-              { "label": "外部連携", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
+              { "label": "API連携", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
               { "label": "開発ツール", "tools": ["pnpm 10.28.0", "Vitest 4", "Playwright 1.60", "ESLint 9", "Prettier 3", "CSpell 10", "Lefthook 2"] }
             ]
           },
@@ -276,40 +277,104 @@
         "title": "個人プロジェクト",
         "items": [
           {
+            "title": "Pigeon",
+            "description": "SvelteKitで構築されたTwitterのようなソーシャルメディアウェブアプリケーション",
+            "url": "https://pigeon-sm.vercel.app",
+            "role": "創設者兼リード開発者",
+            "groupedStack": true,
+            "stack": [
+              { "label": "コア技術", "tools": ["Svelte 5", "SvelteKit 2", "TypeScript 5.9", "Vite 7", "Vercel", "pnpm"] },
+              { "label": "スタイルとUI", "tools": ["Tailwind CSS 4", "Lucide", "Leaflet"] },
+              { "label": "バックエンドとサービス", "tools": ["Turso/libSQL", "Kysely", "Better Auth", "Cloudinary", "Nodemailer", "Nano ID"] },
+              { "label": "開発ツール", "tools": ["Vitest 4", "Playwright", "svelte-check", "ESLint 9", "Prettier 3", "Lefthook"] }
+            ]
+          },
+          {
             "title": "Game Portfolio",
             "description": "Three.jsでRPGゲームとして構築された私の個人ポートフォリオウェブサイト",
-            "url": "https://numpang1812.github.io/game-portfolio/index.html"
+            "url": "https://numpang1812.github.io/game-portfolio/index.html",
+            "role": "単独開発担当",
+            "stack": [
+              { "label": "フロントエンド", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "3Dグラフィックス", "tools": ["Three.js r132", "WebGL"] },
+              { "label": "3D素材", "tools": ["glTF / GLB", "GLTFLoader"] },
+              { "label": "音声", "tools": ["Browser audio"] },
+              { "label": "開発", "tools": ["Node.js", "npm", "serve"] },
+              { "label": "テスト", "tools": ["Headless Microsoft Edge"] },
+              { "label": "フォント", "tools": ["Google Fonts"] }
+            ]
           },
           {
             "title": "SmartCharge KH",
-            "description": "Flutterで構築されたプノンペンの充電スタンドを検索するためのモバイルアプリケーション"
+            "description": "Flutterで構築されたプノンペンの充電スタンドを検索するためのモバイルアプリケーション",
+            "role": "リード開発者",
+            "groupedStack": true,
+            "stack": [
+              { "label": "アプリとAndroidビルド", "tools": ["Flutter", "Dart", "Gradle", "Kotlin"] },
+              { "label": "バックエンドとストレージ", "tools": ["Supabase", "Google Sign-In", "SQLite", "Turso", "Flutter Secure Storage"] },
+              { "label": "地図と経路検索", "tools": ["Flutter Map", "OpenStreetMap", "Geolocator", "Google Places API", "OpenRouteService", "Overpass API"] },
+              { "label": "チャートと通信", "tools": ["FL Chart", "Dart http"] }
+            ]
           },
           {
             "title": "Sudoku Solver",
             "description": "Javaで構築された数独ソルバーウェブアプリケーション",
-            "url": "https://sudoku-solver-f6gk.onrender.com"
-          },
-          {
-            "title": "Pigeon",
-            "description": "SvelteKitで構築されたTwitterのようなソーシャルメディアウェブアプリケーション",
-            "url": "https://pigeon-sm.vercel.app"
+            "url": "https://sudoku-solver-f6gk.onrender.com",
+            "role": "リード開発者兼チームリーダー",
+            "stack": [
+              { "label": "バックエンド", "tools": ["Java 17", "Java HttpServer"] },
+              { "label": "フロントエンド", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "解法", "tools": ["Dancing Links", "Bitmask Backtracking", "Simple Backtracking"] },
+              { "label": "デプロイ", "tools": ["Docker", "Render"] }
+            ]
           },
           {
             "title": "Nihongo Quiz!",
             "description": "SvelteKitで構築された日本語クイズゲームウェブアプリケーション",
-            "url": "https://quiz-game-app-liard.vercel.app"
+            "url": "https://quiz-game-app-liard.vercel.app",
+            "role": "チームリーダー兼リード開発者",
+            "stack": [
+              { "label": "フロントエンド", "tools": ["Svelte 5", "SvelteKit 2"] },
+              { "label": "言語とビルド", "tools": ["TypeScript 5", "Vite 7"] },
+              { "label": "スタイリング", "tools": ["CSS"] },
+              { "label": "データベース", "tools": ["Turso/libSQL"] },
+              { "label": "テスト", "tools": ["Vitest", "Playwright"] },
+              { "label": "コード品質", "tools": ["ESLint", "Prettier"] }
+            ]
           },
           {
             "title": "Cambodia Lifestyle Comparison Archive",
-            "description": "世代を超えて体験談を共有し、カンボジアの昔と今の暮らしを比較できるWebプラットフォーム。"
+            "description": "世代を超えて体験談を共有し、カンボジアの昔と今の暮らしを比較できるWebプラットフォーム。",
+            "role": "創設者兼単独開発担当",
+            "stack": [
+              { "label": "コア技術", "tools": ["Next.js 16", "React 19", "JavaScript"] },
+              { "label": "バックエンドと認証", "tools": ["Supabase", "PostgreSQL"] },
+              { "label": "スタイリング", "tools": ["CSS"] },
+              { "label": "開発ツール", "tools": ["ESLint 9", "Prettier 3", "Lefthook", "Node.js (test runner)"] }
+            ]
           },
           {
             "title": "KatJerngOt AI",
-            "description": "CDCのデータで学習し、短い質問票から糖尿病や前糖尿病のリスクを推定するAIモデル。"
+            "description": "UCIとCDCの調査データを用いて、自己申告された糖尿病の状態を分類するPython機械学習研究プロジェクト。",
+            "role": "AIモデルの学習担当",
+            "stack": [
+              { "label": "データと言語", "tools": ["Python 3.14", "NumPy", "pandas", "CSV"] },
+              { "label": "機械学習", "tools": ["scikit-learn", "joblib"] },
+              { "label": "インターフェースと可視化", "tools": ["CLI", "Streamlit", "Matplotlib"] },
+              { "label": "設定と開発ツール", "tools": ["YAML", "JSON", "pytest", "setuptools"] }
+            ]
           },
           {
             "title": "WebSecure?",
-            "description": "Webサイトの一般的な脆弱性を確認し、セキュリティをスコアで示すツール。"
+            "description": "Webサイトの一般的な脆弱性を確認し、セキュリティをスコアで示すツール。",
+            "url": "https://websecure-j139.onrender.com",
+            "role": "リード開発者",
+            "stack": [
+              { "label": "フロントエンド", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "バックエンド", "tools": ["Python", "Python HTTP Server"] },
+              { "label": "ライブラリ", "tools": ["requests", "Beautiful Soup", "cryptography", "Rich", "python-nmap", "Scapy"] },
+              { "label": "ホスティングとツール", "tools": ["Render", "GitHub Pages", "unittest", "VirusTotal"] }
+            ]
           }
         ]
       },
@@ -318,16 +383,43 @@
         "items": [
           {
             "title": "Dual-Script Khmer ASR",
-            "description": "ローマ字表記のクメール語をクメール文字に変換し、音声入力にも対応するAIキーボード。"
+            "description": "クメール語の文字変換と音声認識を行うWebアプリと、Windows向けキーボードの試作。",
+            "role": "メンバー",
+            "groupedStack": true,
+            "stack": [
+              { "label": "Webアプリ", "tools": ["HTML", "CSS", "JavaScript", "Python", "FastAPI", "Uvicorn"] },
+              { "label": "文字変換と音声認識", "tools": ["RapidFuzz", "scikit-learn", "joblib", "PyTorch", "Hugging Face Transformers", "Wav2Vec2 / XLS-R"] },
+              { "label": "音声とデータ", "tools": ["SoundFile", "SciPy", "jiwer", "khmercut", "CSV", "JSON"] },
+              { "label": "Windowsキーボード", "tools": ["C++", "Windows TSF", "pynput", "pystray"] }
+            ]
           },
           {
             "title": "CBVS",
             "description": "大学プロジェクトのためにHTML5とTailwindで構築された宝石eコマースウェブサイト",
-            "url": "https://lychingkong.github.io/Web1-Final-Project/"
+            "url": "https://lychingkong.github.io/Web1-Final-Project/",
+            "role": "メンバー",
+            "groupedStack": true,
+            "stack": [
+              { "label": "実行環境", "tools": ["Node.js", "Express 5.1.0", "CommonJS"] },
+              { "label": "フロントエンド", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "スタイリング", "tools": ["Tailwind CSS 4.1.14", "@tailwindcss/cli", "Custom CSS"] },
+              { "label": "データと永続化", "tools": ["REST API", "In-memory product catalog", "localStorage"] }
+            ]
           },
           {
             "title": "HashCracker",
-            "description": "5,500万件の単語リストを使ってパスワードハッシュを照合するBashスクリプト。"
+            "description": "5,500万件の単語リストを使ってパスワードハッシュを照合するBashスクリプト。",
+            "role": "開発者",
+            "groupedStack": true,
+            "stack": [
+              { "label": "言語とシェル", "tools": ["Bash 4+", "GNU coreutils"] },
+              { "label": "ハッシュ生成", "tools": ["md5sum", "sha1sum", "sha256sum"] },
+              { "label": "ハッシュ識別", "tools": ["MD5 (raw-md5)", "SHA-1 (raw-sha1)", "SHA-256 (raw-sha256)", "SHA-512 (raw-sha512)"] },
+              { "label": "ハッシュクラッキング", "tools": ["John the Ripper", "John pot file"] },
+              { "label": "CLIユーティリティ", "tools": ["find", "stat", "sort", "cut", "wc", "printf"] },
+              { "label": "ワードリスト", "tools": ["SecLists", "duyet/bruteforce-database", "rockyou.txt"] },
+              { "label": "静的解析", "tools": ["ShellCheck"] }
+            ]
           }
         ]
       }

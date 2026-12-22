@@ -80,6 +80,7 @@
     "databases": "Database",
     "devOps": "DevOps",
     "cloudServices": "Cloud Service",
+    "apiIntegrations": "ការរួមបញ្ចូល API",
     "authenticationServices": "Authentication Service",
     "operatingSystems": "Operating System",
     "containers": "Container"
@@ -109,8 +110,7 @@
                   "Expo 57",
                   "React Native 0.86",
                   "TypeScript",
-                  "ACLEDA ToanchetPayment",
-                  "KHQR",
+                  "Gradle",
                   "Sentry"
                 ]
               },
@@ -123,6 +123,7 @@
                   "Cloudflare R2"
                 ]
               },
+              { "label": "ការរួមបញ្ចូល API", "tools": ["ACLEDA ToanchetPayment", "KHQR", "Discord", "Telegram", "Resend"] },
               {
                 "label": "ផ្ទាំងគ្រប់គ្រង",
                 "tools": [
@@ -241,7 +242,7 @@
             "stack": [
               { "label": "ផ្នែកខាងមុខ", "tools": ["SvelteKit 2", "Svelte 5", "TypeScript 6", "Tailwind CSS 4", "Chart.js 4.5"] },
               { "label": "ហេដ្ឋារចនាសម្ព័ន្ធ និងទិន្នន័យ", "tools": ["Cloudflare Workers", "Cloudflare D1", "Drizzle ORM 0.45.2", "Better Auth 1.6.11", "Google OAuth"] },
-              { "label": "ការរួមបញ្ចូលសេវាកម្ម", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
+              { "label": "ការរួមបញ្ចូល API", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
               { "label": "ឧបករណ៍អភិវឌ្ឍន៍", "tools": ["pnpm 10.28.0", "Vitest 4", "Playwright 1.60", "ESLint 9", "Prettier 3", "CSpell 10", "Lefthook 2"] }
             ]
           },
@@ -276,40 +277,104 @@
         "title": "គម្រោងផ្ទាល់ខ្លួន",
         "items": [
           {
+            "title": "Pigeon",
+            "description": "កម្មវិធីបណ្តាញប្រព័ន្ធផ្សព្វផ្សាយសង្គមដូចជា Twitter ដែលបង្កើតដោយ SvelteKit",
+            "url": "https://pigeon-sm.vercel.app",
+            "role": "អ្នកអភិវឌ្ឍន៍ដឹកនាំ និងស្ថាបនិក",
+            "groupedStack": true,
+            "stack": [
+              { "label": "បច្ចេកវិទ្យាស្នូល", "tools": ["Svelte 5", "SvelteKit 2", "TypeScript 5.9", "Vite 7", "Vercel", "pnpm"] },
+              { "label": "រចនាប័ទ្ម និងចំណុចប្រទាក់", "tools": ["Tailwind CSS 4", "Lucide", "Leaflet"] },
+              { "label": "ផ្នែកខាងក្រោយ និងសេវាកម្ម", "tools": ["Turso/libSQL", "Kysely", "Better Auth", "Cloudinary", "Nodemailer", "Nano ID"] },
+              { "label": "ឧបករណ៍អភិវឌ្ឍន៍", "tools": ["Vitest 4", "Playwright", "svelte-check", "ESLint 9", "Prettier 3", "Lefthook"] }
+            ]
+          },
+          {
             "title": "Game Portfolio",
             "description": "គេហទំព័រព័ត៌មានផ្ទាល់ខ្ញុំដែលបង្កើតក្នុងលក្ខណៈជាហ្គេម RPG ដោយ Three.js",
-            "url": "https://numpang1812.github.io/game-portfolio/index.html"
+            "url": "https://numpang1812.github.io/game-portfolio/index.html",
+            "role": "អ្នកអភិវឌ្ឍតែម្នាក់ឯង",
+            "stack": [
+              { "label": "ផ្នែកខាងមុខ", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "ក្រាហ្វិក 3D", "tools": ["Three.js r132", "WebGL"] },
+              { "label": "ធនធាន 3D", "tools": ["glTF / GLB", "GLTFLoader"] },
+              { "label": "សំឡេង", "tools": ["Browser audio"] },
+              { "label": "ការអភិវឌ្ឍ", "tools": ["Node.js", "npm", "serve"] },
+              { "label": "ការធ្វើតេស្ត", "tools": ["Headless Microsoft Edge"] },
+              { "label": "ពុម្ពអក្សរ", "tools": ["Google Fonts"] }
+            ]
           },
           {
             "title": "SmartCharge KH",
-            "description": "កម្មវិធីទូរស័ព្ទសម្រាប់ស្វែងរកស្ថានីយ៍សាកថ្មទៅលើរថយន្តអគ្គិសនីនៅភ្នំពេញដែលបង្កើតដោយ Flutter"
+            "description": "កម្មវិធីទូរស័ព្ទសម្រាប់ស្វែងរកស្ថានីយ៍សាកថ្មទៅលើរថយន្តអគ្គិសនីនៅភ្នំពេញដែលបង្កើតដោយ Flutter",
+            "role": "អ្នកអភិវឌ្ឍន៍ដឹកនាំ",
+            "groupedStack": true,
+            "stack": [
+              { "label": "កម្មវិធី និងការបង្កើតសម្រាប់ Android", "tools": ["Flutter", "Dart", "Gradle", "Kotlin"] },
+              { "label": "ផ្នែកខាងក្រោយ និងការផ្ទុកទិន្នន័យ", "tools": ["Supabase", "Google Sign-In", "SQLite", "Turso", "Flutter Secure Storage"] },
+              { "label": "ផែនទី និងការស្វែងរកផ្លូវ", "tools": ["Flutter Map", "OpenStreetMap", "Geolocator", "Google Places API", "OpenRouteService", "Overpass API"] },
+              { "label": "ក្រាហ្វ និងបណ្តាញ", "tools": ["FL Chart", "Dart http"] }
+            ]
           },
           {
             "title": "Sudoku Solver",
             "description": "កម្មវិធីបណ្តាញសម្រាប់ដោះស្រាយបញ្ហា Sudoku ដែលបង្កើតដោយ Java",
-            "url": "https://sudoku-solver-f6gk.onrender.com"
-          },
-          {
-            "title": "Pigeon",
-            "description": "កម្មវិធីបណ្តាញប្រព័ន្ធផ្សព្វផ្សាយសង្គមដូចជា Twitter ដែលបង្កើតដោយ SvelteKit",
-            "url": "https://pigeon-sm.vercel.app"
+            "url": "https://sudoku-solver-f6gk.onrender.com",
+            "role": "អ្នកអភិវឌ្ឍន៍ដឹកនាំ និងប្រធានក្រុម",
+            "stack": [
+              { "label": "ផ្នែកខាងក្រោយ", "tools": ["Java 17", "Java HttpServer"] },
+              { "label": "ផ្នែកខាងមុខ", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "វិធីដោះស្រាយ", "tools": ["Dancing Links", "Bitmask Backtracking", "Simple Backtracking"] },
+              { "label": "ការដាក់ឱ្យដំណើរការ", "tools": ["Docker", "Render"] }
+            ]
           },
           {
             "title": "Nihongo Quiz!",
             "description": "កម្មវិធីបណ្តាញហ្គេមសួរសន្ទុកភាសាជប៉ុនដែលបង្កើតដោយ SvelteKit",
-            "url": "https://quiz-game-app-liard.vercel.app"
+            "url": "https://quiz-game-app-liard.vercel.app",
+            "role": "ប្រធានក្រុម និងអ្នកអភិវឌ្ឍន៍ដឹកនាំ",
+            "stack": [
+              { "label": "ផ្នែកខាងមុខ", "tools": ["Svelte 5", "SvelteKit 2"] },
+              { "label": "ភាសា និងការបង្កើត", "tools": ["TypeScript 5", "Vite 7"] },
+              { "label": "រចនាប័ទ្ម", "tools": ["CSS"] },
+              { "label": "មូលដ្ឋានទិន្នន័យ", "tools": ["Turso/libSQL"] },
+              { "label": "ការធ្វើតេស្ត", "tools": ["Vitest", "Playwright"] },
+              { "label": "គុណភាពកូដ", "tools": ["ESLint", "Prettier"] }
+            ]
           },
           {
             "title": "Cambodia Lifestyle Comparison Archive",
-            "description": "វេទិកាអនឡាញឱ្យមនុស្សជំនាន់ផ្សេងៗចែករំលែករឿងរ៉ាវ និងប្រៀបធៀបជីវិតនៅកម្ពុជាពីអតីតកាលដល់បច្ចុប្បន្ន។"
+            "description": "វេទិកាអនឡាញឱ្យមនុស្សជំនាន់ផ្សេងៗចែករំលែករឿងរ៉ាវ និងប្រៀបធៀបជីវិតនៅកម្ពុជាពីអតីតកាលដល់បច្ចុប្បន្ន។",
+            "role": "អ្នកអភិវឌ្ឍតែម្នាក់ឯង និងស្ថាបនិក",
+            "stack": [
+              { "label": "បច្ចេកវិទ្យាស្នូល", "tools": ["Next.js 16", "React 19", "JavaScript"] },
+              { "label": "ផ្នែកខាងក្រោយ និងការផ្ទៀងផ្ទាត់", "tools": ["Supabase", "PostgreSQL"] },
+              { "label": "រចនាប័ទ្ម", "tools": ["CSS"] },
+              { "label": "ឧបករណ៍អភិវឌ្ឍន៍", "tools": ["ESLint 9", "Prettier 3", "Lefthook", "Node.js (test runner)"] }
+            ]
           },
           {
             "title": "KatJerngOt AI",
-            "description": "ម៉ូដែល AI ដែលបានបណ្តុះបណ្តាលលើទិន្នន័យ CDC ដើម្បីប៉ាន់ប្រមាណហានិភ័យនៃជំងឺទឹកនោមផ្អែម ឬស្ថានភាពមុនកើតជំងឺទឹកនោមផ្អែម តាមរយៈកម្រងសំណួរខ្លី។"
+            "description": "គម្រោងស្រាវជ្រាវការរៀនរបស់ម៉ាស៊ីនដោយប្រើ Python ដើម្បីចាត់ថ្នាក់ស្ថានភាពជំងឺទឹកនោមផ្អែមដែលអ្នកឆ្លើយបានរាយការណ៍ក្នុងទិន្នន័យស្ទង់មតិរបស់ UCI និង CDC។",
+            "role": "អ្នកបណ្តុះបណ្តាលម៉ូដែល AI",
+            "stack": [
+              { "label": "ទិន្នន័យ និងភាសា", "tools": ["Python 3.14", "NumPy", "pandas", "CSV"] },
+              { "label": "ការរៀនរបស់ម៉ាស៊ីន", "tools": ["scikit-learn", "joblib"] },
+              { "label": "ចំណុចប្រទាក់ និងក្រាហ្វ", "tools": ["CLI", "Streamlit", "Matplotlib"] },
+              { "label": "ការកំណត់ និងឧបករណ៍អភិវឌ្ឍន៍", "tools": ["YAML", "JSON", "pytest", "setuptools"] }
+            ]
           },
           {
             "title": "WebSecure?",
-            "description": "ឧបករណ៍ពិនិត្យភាពងាយរងគ្រោះផ្នែកសុវត្ថិភាពទូទៅរបស់គេហទំព័រ និងផ្តល់ពិន្ទុសុវត្ថិភាព។"
+            "description": "ឧបករណ៍ពិនិត្យភាពងាយរងគ្រោះផ្នែកសុវត្ថិភាពទូទៅរបស់គេហទំព័រ និងផ្តល់ពិន្ទុសុវត្ថិភាព។",
+            "url": "https://websecure-j139.onrender.com",
+            "role": "អ្នកអភិវឌ្ឍន៍ដឹកនាំ",
+            "stack": [
+              { "label": "ផ្នែកខាងមុខ", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "ផ្នែកខាងក្រោយ", "tools": ["Python", "Python HTTP Server"] },
+              { "label": "បណ្ណាល័យ", "tools": ["requests", "Beautiful Soup", "cryptography", "Rich", "python-nmap", "Scapy"] },
+              { "label": "ការបង្ហោះ និងឧបករណ៍", "tools": ["Render", "GitHub Pages", "unittest", "VirusTotal"] }
+            ]
           }
         ]
       },
@@ -318,16 +383,43 @@
         "items": [
           {
             "title": "Dual-Script Khmer ASR",
-            "description": "ក្តារចុចប្រើ AI ដែលបម្លែងអក្សរខ្មែរសរសេរជាអក្សរឡាតាំងទៅជាអក្សរខ្មែរ និងគាំទ្រការបញ្ចូលអត្ថបទដោយសំឡេង។"
+            "description": "កម្មវិធីបណ្តាញសម្រាប់បម្លែងអក្សរ និងស្គាល់សំឡេងភាសាខ្មែរ ព្រមទាំងគំរូក្តារចុចសម្រាប់ Windows។",
+            "role": "សមាជិក",
+            "groupedStack": true,
+            "stack": [
+              { "label": "កម្មវិធីបណ្តាញ", "tools": ["HTML", "CSS", "JavaScript", "Python", "FastAPI", "Uvicorn"] },
+              { "label": "ការបម្លែងអក្សរ និងស្គាល់សំឡេង", "tools": ["RapidFuzz", "scikit-learn", "joblib", "PyTorch", "Hugging Face Transformers", "Wav2Vec2 / XLS-R"] },
+              { "label": "សំឡេង និងទិន្នន័យ", "tools": ["SoundFile", "SciPy", "jiwer", "khmercut", "CSV", "JSON"] },
+              { "label": "ក្តារចុច Windows", "tools": ["C++", "Windows TSF", "pynput", "pystray"] }
+            ]
           },
           {
             "title": "CBVS",
             "description": "គេហទំព័រ E-Commerce គ្រឿងអលង្ការដែលបង្កើតដោយ HTML5 និង Tailwind សម្រាប់ Project កុ្នងសាកលវិទ្យាល័យ",
-            "url": "https://lychingkong.github.io/Web1-Final-Project/"
+            "url": "https://lychingkong.github.io/Web1-Final-Project/",
+            "role": "សមាជិក",
+            "groupedStack": true,
+            "stack": [
+              { "label": "បរិស្ថានដំណើរការ", "tools": ["Node.js", "Express 5.1.0", "CommonJS"] },
+              { "label": "ផ្នែកខាងមុខ", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "រចនាប័ទ្ម", "tools": ["Tailwind CSS 4.1.14", "@tailwindcss/cli", "Custom CSS"] },
+              { "label": "ទិន្នន័យ និងការរក្សាទុក", "tools": ["REST API", "In-memory product catalog", "localStorage"] }
+            ]
           },
           {
             "title": "HashCracker",
-            "description": "ស្គ្រីប Bash ដែលផ្ទៀងផ្ទាត់ hash នៃពាក្យសម្ងាត់ជាមួយបញ្ជីពាក្យចំនួន ៥៥ លានធាតុ។"
+            "description": "ស្គ្រីប Bash ដែលផ្ទៀងផ្ទាត់ hash នៃពាក្យសម្ងាត់ជាមួយបញ្ជីពាក្យចំនួន ៥៥ លានធាតុ។",
+            "role": "អ្នកអភិវឌ្ឍន៍",
+            "groupedStack": true,
+            "stack": [
+              { "label": "ភាសា និង Shell", "tools": ["Bash 4+", "GNU coreutils"] },
+              { "label": "ការបង្កើត Hash", "tools": ["md5sum", "sha1sum", "sha256sum"] },
+              { "label": "ការកំណត់អត្តសញ្ញាណ Hash", "tools": ["MD5 (raw-md5)", "SHA-1 (raw-sha1)", "SHA-256 (raw-sha256)", "SHA-512 (raw-sha512)"] },
+              { "label": "ការបំបែក Hash", "tools": ["John the Ripper", "John pot file"] },
+              { "label": "ឧបករណ៍ CLI", "tools": ["find", "stat", "sort", "cut", "wc", "printf"] },
+              { "label": "បញ្ជីពាក្យ", "tools": ["SecLists", "duyet/bruteforce-database", "rockyou.txt"] },
+              { "label": "ការវិភាគឋិតិវន្ត", "tools": ["ShellCheck"] }
+            ]
           }
         ]
       }

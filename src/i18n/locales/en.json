@@ -80,6 +80,7 @@
     "databases": "Databases",
     "devOps": "DevOps",
     "cloudServices": "Cloud Services",
+    "apiIntegrations": "API Integrations",
     "authenticationServices": "Authentication Services",
     "operatingSystems": "Operating Systems",
     "containers": "Containers"
@@ -109,8 +110,7 @@
                   "Expo 57",
                   "React Native 0.86",
                   "TypeScript",
-                  "ACLEDA ToanchetPayment",
-                  "KHQR",
+                  "Gradle",
                   "Sentry"
                 ]
               },
@@ -123,6 +123,7 @@
                   "Cloudflare R2"
                 ]
               },
+              { "label": "API Integrations", "tools": ["ACLEDA ToanchetPayment", "KHQR", "Discord", "Telegram", "Resend"] },
               {
                 "label": "Admin",
                 "tools": [
@@ -242,7 +243,7 @@
             "stack": [
               { "label": "Frontend", "tools": ["SvelteKit 2", "Svelte 5", "TypeScript 6", "Tailwind CSS 4", "Chart.js 4.5"] },
               { "label": "Platform and Data", "tools": ["Cloudflare Workers", "Cloudflare D1", "Drizzle ORM 0.45.2", "Better Auth 1.6.11", "Google OAuth"] },
-              { "label": "Integrations", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
+              { "label": "API Integrations", "tools": ["Google Drive API", "Google Sheets API", "Cloudinary"] },
               { "label": "Developer Tools", "tools": ["pnpm 10.28.0", "Vitest 4", "Playwright 1.60", "ESLint 9", "Prettier 3", "CSpell 10", "Lefthook 2"] }
             ],
             "technicalNotes": "Hosted on Cloudflare Workers through @sveltejs/adapter-cloudflare. Cloudflare D1 uses Drizzle ORM and Better Auth handles Google OAuth. Charts use svelte5-chartjs with Chart.js. Google Drive and Sheets are accessed through their APIs. Candidate photo uploads use Cloudinary. The app uses an in-memory TTL cache and custom Japanese-language form validation. Vitest runs unit tests and Playwright runs end-to-end tests."
@@ -279,40 +280,111 @@
         "title": "Personal Side Projects",
         "items": [
           {
+            "title": "Pigeon",
+            "description": "A social media web application like Twitter built with SvelteKit",
+            "url": "https://pigeon-sm.vercel.app",
+            "role": "Lead Developer and Founder",
+            "groupedStack": true,
+            "stack": [
+              { "label": "Core", "tools": ["Svelte 5", "SvelteKit 2", "TypeScript 5.9", "Vite 7", "Vercel", "pnpm"] },
+              { "label": "Styling and UI", "tools": ["Tailwind CSS 4", "Lucide", "Leaflet"] },
+              { "label": "Backend and Services", "tools": ["Turso/libSQL", "Kysely", "Better Auth", "Cloudinary", "Nodemailer", "Nano ID"] },
+              { "label": "Developer Tools", "tools": ["Vitest 4", "Playwright", "svelte-check", "ESLint 9", "Prettier 3", "Lefthook"] }
+            ],
+            "technicalNotes": "Pigeon uses Svelte 5 runes, SvelteKit 2, strict TypeScript 5.9, Vite 7, pnpm and the SvelteKit Vercel adapter. Tailwind CSS 4 uses its Vite integration and the Forms and Typography plugins. It uses lucide-svelte icons and Leaflet maps. Turso/libSQL uses @libsql/client and the Kysely libSQL dialect. Better Auth and @better-auth/infra handle authentication. Cloudinary and browser-image-compression support media uploads, Nodemailer sends email, and Nano ID generates IDs. Vitest has a Svelte client project in Playwright Chromium and a Node.js server project. Playwright runs end-to-end tests. Code quality tools include svelte-check, ESLint with Svelte and TypeScript support, Prettier with Svelte and Tailwind plugins, Lefthook and the Vite DevTools JSON plugin."
+          },
+          {
             "title": "Game Portfolio",
             "description": "My personal portfolio website built as an RPG game with Three.js",
-            "url": "https://numpang1812.github.io/game-portfolio/index.html"
+            "url": "https://numpang1812.github.io/game-portfolio/index.html",
+            "role": "Solo Developer",
+            "stack": [
+              { "label": "Frontend", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "3D Graphics", "tools": ["Three.js r132", "WebGL"] },
+              { "label": "3D Assets", "tools": ["glTF / GLB", "GLTFLoader"] },
+              { "label": "Audio", "tools": ["Browser audio"] },
+              { "label": "Development", "tools": ["Node.js", "npm", "serve"] },
+              { "label": "Testing", "tools": ["Headless Microsoft Edge"] },
+              { "label": "Fonts", "tools": ["Google Fonts"] }
+            ],
+            "technicalNotes": "Three.js r132 renders in WebGL and loads glTF/GLB character models through GLTFLoader. Browser audio plays music and sound effects. Local development uses Node.js, npm and serve. A Node.js regression script tests the game in headless Microsoft Edge. The site uses Google Fonts."
           },
           {
             "title": "SmartCharge KH",
-            "description": "A mobile application for locating charging stations in Phnom Penh built with Flutter"
+            "description": "A mobile application for locating charging stations in Phnom Penh built with Flutter",
+            "role": "Lead Developer",
+            "groupedStack": true,
+            "stack": [
+              { "label": "App and Android Build", "tools": ["Flutter", "Dart", "Gradle", "Kotlin"] },
+              { "label": "Backend and Storage", "tools": ["Supabase", "Google Sign-In", "SQLite", "Turso", "Flutter Secure Storage"] },
+              { "label": "Maps and Routing", "tools": ["Flutter Map", "OpenStreetMap", "Geolocator", "Google Places API", "OpenRouteService", "Overpass API"] },
+              { "label": "Charts and Networking", "tools": ["FL Chart", "Dart http"] }
+            ]
           },
           {
             "title": "Sudoku Solver",
             "description": "A sudoku solver web application built with Java",
-            "url": "https://sudoku-solver-f6gk.onrender.com"
-          },
-          {
-            "title": "Pigeon",
-            "description": "A social media web application like Twitter built with SvelteKit",
-            "url": "https://pigeon-sm.vercel.app"
+            "url": "https://sudoku-solver-f6gk.onrender.com",
+            "role": "Lead Developer and Team Leader",
+            "stack": [
+              { "label": "Backend", "tools": ["Java 17", "Java HttpServer"] },
+              { "label": "Frontend", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "Solvers", "tools": ["Dancing Links", "Bitmask Backtracking", "Simple Backtracking"] },
+              { "label": "Deployment", "tools": ["Docker", "Render"] }
+            ],
+            "technicalNotes": "The Java 17 backend uses the built-in com.sun.net.httpserver.HttpServer. HTML, CSS, and vanilla JavaScript are embedded in SudokuServer.java. The Java solvers implement Dancing Links, bitmask backtracking, and simple backtracking. The app is packaged with Docker and deployed to Render."
           },
           {
             "title": "Nihongo Quiz!",
             "description": "A Japanese quiz game web application built with SvelteKit",
-            "url": "https://quiz-game-app-liard.vercel.app"
+            "url": "https://quiz-game-app-liard.vercel.app",
+            "role": "Team Leader & Lead Developer",
+            "stack": [
+              { "label": "Frontend", "tools": ["Svelte 5", "SvelteKit 2"] },
+              { "label": "Language and Build", "tools": ["TypeScript 5", "Vite 7"] },
+              { "label": "Styling", "tools": ["CSS"] },
+              { "label": "Database", "tools": ["Turso/libSQL"] },
+              { "label": "Testing", "tools": ["Vitest", "Playwright"] },
+              { "label": "Code Quality", "tools": ["ESLint", "Prettier"] }
+            ],
+            "technicalNotes": "The interface uses plain CSS. Turso/libSQL is accessed through @libsql/client."
           },
           {
             "title": "Cambodia Lifestyle Comparison Archive",
-            "description": "A platform for people across generations to share stories and compare life in Cambodia, past and present."
+            "description": "A platform for people across generations to share stories and compare life in Cambodia, past and present.",
+            "role": "Solo Developer and Founder",
+            "stack": [
+              { "label": "Core", "tools": ["Next.js 16", "React 19", "JavaScript"] },
+              { "label": "Backend and Auth", "tools": ["Supabase", "PostgreSQL"] },
+              { "label": "Styling", "tools": ["CSS"] },
+              { "label": "Developer Tools", "tools": ["ESLint 9", "Prettier 3", "Lefthook", "Node.js (test runner)"] }
+            ],
+            "technicalNotes": "Also known as Khmer Living Archive. It uses the Next.js 16 App Router, React 19, JavaScript, inline styles and plain CSS. Supabase provides PostgreSQL, authentication and row-level security through @supabase/supabase-js and @supabase/ssr. The database schema is maintained in SQL migrations and a SQL dump. ESLint uses eslint-config-next, Prettier handles formatting and Lefthook manages Git hooks. Node.js runs the review security tests through node --test. Project scripts support checking ownership and review behavior, adding reviewers, and queuing stories. Collection metadata is defined in collection.config.js."
           },
           {
             "title": "KatJerngOt AI",
-            "description": "An AI model trained on CDC data that uses a short questionnaire to estimate diabetes or prediabetes risk."
+            "description": "A Python machine-learning research project that classifies self-reported diabetes status from UCI and CDC survey data.",
+            "role": "AI Model Trainer",
+            "stack": [
+              { "label": "Data and Language", "tools": ["Python 3.14", "NumPy", "pandas", "CSV"] },
+              { "label": "Machine Learning", "tools": ["scikit-learn", "joblib"] },
+              { "label": "Interface and Visualization", "tools": ["CLI", "Streamlit", "Matplotlib"] },
+              { "label": "Configuration and Tooling", "tools": ["YAML", "JSON", "pytest", "setuptools"] }
+            ],
+            "technicalNotes": "The project uses UCI and CDC survey data and classifies self-reported diabetes status. scikit-learn supports logistic regression, random forests, gradient boosting and an experimental neural network. joblib stores trained model artifacts. The interface is a command-line tool with an optional local Streamlit demo and optional Matplotlib visualization. YAML and JSON configure the project. Data and artifacts use CSV, NumPy arrays and local model files. pytest runs tests, setuptools handles packaging and lock files pin dependencies."
           },
           {
             "title": "WebSecure?",
-            "description": "Checks websites for common vulnerabilities and provides a security score."
+            "description": "Checks websites for common vulnerabilities and provides a security score.",
+            "url": "https://websecure-j139.onrender.com",
+            "role": "Lead Developer",
+            "stack": [
+              { "label": "Frontend", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "Backend", "tools": ["Python", "Python HTTP Server"] },
+              { "label": "Libraries", "tools": ["requests", "Beautiful Soup", "cryptography", "Rich", "python-nmap", "Scapy"] },
+              { "label": "Hosting and Tools", "tools": ["Render", "GitHub Pages", "unittest", "VirusTotal"] }
+            ],
+            "technicalNotes": "WebSecure uses HTML, CSS and vanilla JavaScript with Python's standard-library HTTP server. Its checks cover TLS certificates, web security settings and frontend security, with an optional CLI port scan for authorized targets. Render hosts the full Python app. GitHub Pages hosts the static frontend preview. Tests use Python's built-in unittest. Suspicious-link checks are handled through an external link to VirusTotal."
           }
         ]
       },
@@ -321,16 +393,46 @@
         "items": [
           {
             "title": "Dual-Script Khmer ASR",
-            "description": "An AI-powered keyboard that converts romanized Khmer to Khmer script and supports voice input."
+            "description": "A Khmer transliteration and speech-recognition web app with a Windows keyboard prototype.",
+            "role": "Member",
+            "groupedStack": true,
+            "stack": [
+              { "label": "Web App", "tools": ["HTML", "CSS", "JavaScript", "Python", "FastAPI", "Uvicorn"] },
+              { "label": "Transliteration and Speech Recognition", "tools": ["RapidFuzz", "scikit-learn", "joblib", "PyTorch", "Hugging Face Transformers", "Wav2Vec2 / XLS-R"] },
+              { "label": "Audio and Data", "tools": ["SoundFile", "SciPy", "jiwer", "khmercut", "CSV", "JSON"] },
+              { "label": "Windows Keyboard", "tools": ["C++", "Windows TSF", "pynput", "pystray"] }
+            ],
+            "technicalNotes": "The browser communicates with the FastAPI backend over HTTP, served by Uvicorn. Python rules, dictionary lookup and RapidFuzz generate suggestions from Romanized Khmer, and a scikit-learn logistic regression model ranks them using joblib model artifacts. PyTorch and Hugging Face Transformers run Wav2Vec2/XLS-R inference. The fine-tuned model is distributed separately. SoundFile, SciPy, jiwer and khmercut support audio processing and evaluation. CSV and JSON store dictionaries, rules, labels and local selection history. A C++ Windows Text Services Framework IME communicates with the Python engine through a local named pipe. pynput and pystray power the hotkey overlay and system tray."
           },
           {
             "title": "CBVS",
             "description": "A jewelry e-commerce website built with HTML5 and Tailwind for a university project",
-            "url": "https://lychingkong.github.io/Web1-Final-Project/"
+            "url": "https://lychingkong.github.io/Web1-Final-Project/",
+            "role": "Member",
+            "groupedStack": true,
+            "stack": [
+              { "label": "Runtime", "tools": ["Node.js", "Express 5.1.0", "CommonJS"] },
+              { "label": "Frontend", "tools": ["HTML", "CSS", "Vanilla JavaScript"] },
+              { "label": "Styling", "tools": ["Tailwind CSS 4.1.14", "@tailwindcss/cli", "Custom CSS"] },
+              { "label": "Data and Persistence", "tools": ["REST API", "In-memory product catalog", "localStorage"] }
+            ],
+            "technicalNotes": "CBVS is a multi-page storefront built with HTML, CSS and vanilla JavaScript. Node.js runs a CommonJS Express 5.1.0 server locally on port 3001. Express serves static files from src and maps the HTML pages through explicit routes. REST endpoints expose an in-memory product catalog hardcoded in server.js and category data. Client scripts in src/js handle product API calls, search, category listings and the cart, with cart state kept in browser localStorage. The Tailwind CSS 4.1.14 CLI compiles src/input.css to src/output.css alongside custom CSS in src/css/main.css and product-styles.css. There is no database, JavaScript bundler, test suite, dotenv or ORM/DB driver."
           },
           {
             "title": "HashCracker",
-            "description": "A Bash script that tests password hashes against a 55-million-entry wordlist."
+            "description": "A Bash script that tests password hashes against a 55-million-entry wordlist.",
+            "role": "Developer",
+            "groupedStack": true,
+            "stack": [
+              { "label": "Language and Shell", "tools": ["Bash 4+", "GNU coreutils"] },
+              { "label": "Hash Generation", "tools": ["md5sum", "sha1sum", "sha256sum"] },
+              { "label": "Hash Identification", "tools": ["MD5 (raw-md5)", "SHA-1 (raw-sha1)", "SHA-256 (raw-sha256)", "SHA-512 (raw-sha512)"] },
+              { "label": "Hash Cracking", "tools": ["John the Ripper", "John pot file"] },
+              { "label": "CLI Utilities", "tools": ["find", "stat", "sort", "cut", "wc", "printf"] },
+              { "label": "Wordlists", "tools": ["SecLists", "duyet/bruteforce-database", "rockyou.txt"] },
+              { "label": "Static Analysis", "tools": ["ShellCheck"] }
+            ],
+            "technicalNotes": "HashCracker is a CYBR 352 password hash cracking automation suite written in Bash 4+ for Linux and Kali Linux. hash_cracker.sh is the entry point and dispatches actions to helper libraries helpers.sh, hash_gen.sh, hash_identify.sh and hash_crack.sh. Scripts use strict mode (set -euo pipefail), mapfile, case-based dispatch and regular expression matching. hash_gen.sh generates userN:hash target files with md5sum, sha1sum and sha256sum. hash_identify.sh identifies MD5 (raw-md5), SHA-1 (raw-sha1), SHA-256 (raw-sha256) and SHA-512 (raw-sha512) using pure Bash hex-regex and string-length heuristics. hash_crack.sh runs John the Ripper through a progressive wordlist chain ordered from smallest to largest by byte size, using John's pot file to skip hashes that are already cracked. find, stat, sort, cut, wc and printf support wordlist discovery, ordering and output formatting. Local wordlists/ hold over 55 million lines across 8 category directories from SecLists and duyet/bruteforce-database, with fallback to /usr/share/wordlists/rockyou.txt and WORDLIST / GEN_OUTPUT environment variable overrides. ShellCheck provides static analysis through shellcheck source directives. The project has no application framework, package manager or compiled runtime."
           }
         ]
       }
