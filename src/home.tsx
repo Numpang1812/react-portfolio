@@ -11,7 +11,8 @@ import {
     SiGithub, SiAmazonwebservices, SiMysql, SiMongodb, SiPhp,
     SiDart, SiFlutter, SiSvelte, SiSqlite, SiTurso,
     SiGooglecloud, SiSupabase, SiVercel, SiC, SiCloudinary, SiGit, SiSonarqube, SiCentos,
-    SiKalilinux, SiDocker
+    SiKalilinux, SiDocker, SiCloudflare, SiDiscord, SiExpo, SiFirebase, SiGoogledrive,
+    SiGooglesheets, SiGradle, SiResend, SiTelegram
 } from 'react-icons/si'
 import { FaJava, FaWindows, FaMoon, FaCode } from 'react-icons/fa6'
 import { 
@@ -20,7 +21,7 @@ import {
     HiOutlineEnvelope, 
     HiSparkles, 
     HiOutlineCheck,
-    HiOutlineGlobeAlt
+    HiOutlineGlobeAlt, HiOutlineBanknotes, HiOutlineCircleStack, HiOutlineQrCode
 } from 'react-icons/hi2'
 import CV from './assets/CV 2026.pdf'
 import { useTheme } from './useTheme'
@@ -44,6 +45,8 @@ const toolkit = {
     ],
     frameworks: [
         { name: "React", icon: <SiReact /> },
+        { name: "React Native", icon: <SiReact /> },
+        { name: "Expo", icon: <SiExpo /> },
         { name: "Laravel", icon: <SiLaravel /> },
         { name: "Flutter", icon: <SiFlutter /> },
         { name: "Svelte", icon: <SiSvelte /> },
@@ -54,18 +57,31 @@ const toolkit = {
         { name: "MongoDB", icon: <SiMongodb /> },
         { name: "SQLite", icon: <SiSqlite /> },
         { name: "Turso", icon: <SiTurso /> },
+        { name: "Firestore", icon: <SiFirebase /> },
+        { name: "Cloudflare D1", icon: <HiOutlineCircleStack /> },
     ],
     devOps: [
         { name: "GitHub", icon: <SiGithub /> },
         { name: "Git", icon: <SiGit/> },
         { name: "Vercel", icon: <SiVercel /> },
         { name: "SonarQube", icon: <SiSonarqube /> },
+        { name: "Gradle", icon: <SiGradle /> },
     ],
     cloudServices: [
         { name: "Google Cloud", icon: <SiGooglecloud /> },
         { name: "AWS", icon: <SiAmazonwebservices /> },
         { name: "Cloudinary", icon: <SiCloudinary /> },
         { name: "Supabase", icon: <SiSupabase /> },
+        { name: "Cloudflare R2", icon: <SiCloudflare /> },
+    ],
+    apiIntegrations: [
+        { name: "ACLEDA ToanchetPayment", icon: <HiOutlineBanknotes /> },
+        { name: "KHQR", icon: <HiOutlineQrCode /> },
+        { name: "Google Drive API", icon: <SiGoogledrive /> },
+        { name: "Google Sheets API", icon: <SiGooglesheets /> },
+        { name: "Discord", icon: <SiDiscord /> },
+        { name: "Telegram", icon: <SiTelegram /> },
+        { name: "Resend", icon: <SiResend /> },
     ],
     operatingSystems: [
         { name: "Windows", icon: <FaWindows /> },
