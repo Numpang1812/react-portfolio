@@ -724,13 +724,6 @@
   margin-bottom: 14px;
 }
 
-.projects-group-title {
-  color: var(--text-primary);
-  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
-  font-weight: 700;
-  margin: 0;
-}
-
 .projects-group-note {
   color: var(--text-secondary);
   font-size: 0.9rem;
@@ -755,14 +748,9 @@
   font-size: 1.3rem;
 }
 
-.projects-slide-controls button:not([aria-disabled='true']):hover {
+.projects-slide-controls button:hover {
   border-color: var(--border-glow);
   background: var(--bg-card-hover);
-}
-
-.projects-slide-controls button[aria-disabled='true'] {
-  opacity: 0.45;
-  cursor: default;
 }
 
 .projects-slide-position {
@@ -774,57 +762,49 @@
 }
 
 .projects-slides {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2.5%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: 18px;
+  padding: 12px 10% 28px;
 }
 
 .projects-slides::-webkit-scrollbar {
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .projects-slides {
-    scroll-behavior: smooth;
-  }
-}
-
 .project-card {
-  display: grid;
+  flex: 0 0 100%;
   min-width: 0;
-  min-height: 170px;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 18px;
   overflow: hidden;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
+  opacity: 0.58;
+  filter: blur(2px);
+  transform: scale(0.95);
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
 }
 
-.project-card--with-image {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+.project-card--active {
+  opacity: 1;
+  filter: none;
+  transform: scale(1);
+  cursor: auto;
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
 .project-card-media {
-  position: relative;
+  height: clamp(130px, 17vw, 200px);
   background: var(--bg-secondary);
-  border-inline-end: 1px solid var(--border-color);
-}
-
-.project-card-media::before {
-  content: '';
-  display: block;
-  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .project-card-media img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -833,18 +813,13 @@
 
 .project-card-copy {
   min-width: 0;
-  align-self: center;
-  padding: clamp(20px, 4vw, 44px);
-}
-
-a.project-card:hover {
-  border-color: var(--border-glow);
-  background: var(--bg-card-hover);
+  padding: clamp(16px, 2.5vw, 24px);
 }
 
 .projects-slide-controls button:focus-visible,
 .projects-slides:focus-visible,
-a.project-card:focus-visible {
+.project-card-title a:focus-visible,
+.project-card-stack:focus-visible {
   outline: 2px solid var(--accent-blue);
   outline-offset: -3px;
 }
@@ -855,10 +830,19 @@ a.project-card:focus-visible {
   justify-content: space-between;
   gap: 12px;
   margin: 0;
-  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.01em;
+}
+
+.project-card-title a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  color: inherit;
 }
 
 .project-card-title svg {
@@ -901,8 +885,10 @@ a.project-card:focus-visible {
 }
 
 .project-card-stack {
-  margin-top: 16px;
-  padding-top: 14px;
+  max-height: 125px;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--border-color);
 }
 
@@ -916,7 +902,7 @@ a.project-card:focus-visible {
   margin-top: 10px;
 }
 
-.project-card-stack-group h6 {
+.project-card-stack-group h5 {
   margin: 0 0 5px;
   color: var(--text-secondary);
   font-size: 0.76rem;
@@ -950,15 +936,13 @@ a.project-card:focus-visible {
   color: var(--accent-cyan);
 }
 
-@media (max-width: 720px) {
-  .project-card--with-image {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .project-card-media {
-    border-inline-end: 0;
-    border-bottom: 1px solid var(--border-color);
+  .project-card {
+    transition: none;
   }
 }
 

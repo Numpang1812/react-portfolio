@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { IconType } from 'react-icons';
 import { FaJava, FaWindows } from 'react-icons/fa6';
@@ -209,88 +209,165 @@ function screenshotFor(title: string) {
     return screenshots.get(filename);
 }
 
-export default function ProjectSlideshow({ group, id }: { group: ProjectGroup; id: string }) {
+export default function ProjectSlideshow({ group, id, label }: { group: ProjectGroup; id: string; label?: string }) {
     const { t } = useTranslation();
     const viewport = useRef<HTMLDivElement>(null);
+    const physicalSlide = useRef(1);
+    const settledSlide = useRef(1);
+    const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const [activeSlide, setActiveSlide] = useState(0);
     const slideCount = group.items.length;
+    const titleId = `${id}-title`;
     const viewportId = `${id}-slides`;
+    const slides = slideCount > 1
+        ? [group.items[slideCount - 1], ...group.items, group.items[0]]
+        : group.items;
 
-    const goToSlide = (index: number) => {
-        const slides = viewport.current;
-        if (!slides || index < 0 || index >= slideCount) return;
+    const scrollToSlide = (index: number, behavior: ScrollBehavior = 'smooth') => {
+        const element = viewport.current;
+        const first = element?.firstElementChild as HTMLElement | null;
+        const target = element?.children[index] as HTMLElement | undefined;
+        if (element && first && target) {
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            element.scrollTo({ left: target.offsetLeft - first.offsetLeft, behavior: reducedMotion ? 'instant' : behavior });
+        }
+    };
 
-        slides.scrollTo({ left: index * slides.clientWidth });
+    useLayoutEffect(() => {
+        physicalSlide.current = slideCount > 1 ? 1 : 0;
+        settledSlide.current = physicalSlide.current;
+        scrollToSlide(physicalSlide.current, 'instant');
+    }, [slideCount]);
+
+    useEffect(() => {
+        const element = viewport.current;
+        if (!element || slideCount < 2) return;
+
+        let width = element.clientWidth;
+        const resizeObserver = new ResizeObserver(() => {
+            if (element.clientWidth !== width) {
+                width = element.clientWidth;
+                scrollToSlide(settledSlide.current, 'instant');
+            }
+        });
+        resizeObserver.observe(element);
+
+        const settle = () => {
+            const first = element.firstElementChild as HTMLElement | null;
+            const start = element.children[settledSlide.current] as HTMLElement | undefined;
+            if (!first || !start) return;
+
+            const difference = element.scrollLeft - (start.offsetLeft - first.offsetLeft);
+            const target = Math.max(0, Math.min(slideCount + 1,
+                settledSlide.current + (Math.abs(difference) >= 40 ? Math.sign(difference) : 0)));
+            const child = element.children[target] as HTMLElement;
+            const targetLeft = child.offsetLeft - first.offsetLeft;
+
+            if (Math.abs(element.scrollLeft - targetLeft) > 1) {
+                settledSlide.current = target;
+                scrollToSlide(target);
+            } else if (target === 0 || target === slideCount + 1) {
+                settledSlide.current = target === 0 ? slideCount : 1;
+                physicalSlide.current = settledSlide.current;
+                scrollToSlide(settledSlide.current, 'instant');
+            } else {
+                settledSlide.current = target;
+            }
+        };
+
+        const onScrollEnd = () => {
+            clearTimeout(settleTimer.current);
+            settle();
+        };
+        const onScroll = () => {
+            if ('onscrollend' in element) return;
+            clearTimeout(settleTimer.current);
+            settleTimer.current = setTimeout(settle, 180);
+        };
+        element.addEventListener('scrollend', onScrollEnd);
+        element.addEventListener('scroll', onScroll, { passive: true });
+        return () => {
+            element.removeEventListener('scrollend', onScrollEnd);
+            element.removeEventListener('scroll', onScroll);
+            resizeObserver.disconnect();
+            clearTimeout(settleTimer.current);
+        };
+    }, [slideCount]);
+
+    const handleScroll = () => {
+        const element = viewport.current;
+        const first = element?.firstElementChild as HTMLElement | null;
+        if (!element || !first || !slideCount) return;
+
+        const nearest = Array.from(element.children).reduce((best, child, index) => {
+            const distance = Math.abs((child as HTMLElement).offsetLeft - first.offsetLeft - element.scrollLeft);
+            return distance < best.distance ? { index, distance } : best;
+        }, { index: 0, distance: Infinity });
+        physicalSlide.current = nearest.index;
+        setActiveSlide(slideCount > 1 ? (nearest.index - 1 + slideCount) % slideCount : 0);
+
+    };
+
+    const moveSlide = (direction: number) => {
+        if (slideCount > 1) {
+            scrollToSlide(Math.max(0, Math.min(slideCount + 1, physicalSlide.current + direction)));
+        }
     };
 
     const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.target !== event.currentTarget) return;
-
         const direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
         if (!direction) return;
-
         event.preventDefault();
-        goToSlide(activeSlide + direction);
+        moveSlide(direction);
     };
 
     return (
-        <section className='reveal-init' aria-labelledby={id}>
-            <div className='projects-group-header'>
-                <h3 id={id} className='projects-group-title'>{group.title}</h3>
+        <section className='portfolio-section projects-group-section' id={id} aria-labelledby={titleId}>
+            <div className='projects-group-header reveal-init'>
+                <div className='projects-group-heading'>
+                    {label && <span className='section-tag'>{label}</span>}
+                    <h2 id={titleId} className='section-title'>{group.title}</h2>
+                    <div className='section-divider' />
+                </div>
                 {slideCount > 1 && (
                     <div className='projects-slide-controls'>
-                        <button
-                            type='button'
-                            aria-label={t('projects.previousProject')}
-                            aria-controls={viewportId}
-                            aria-disabled={activeSlide === 0}
-                            onClick={() => goToSlide(activeSlide - 1)}
-                        >
+                        <button type='button' aria-label={t('projects.previousProject')} aria-controls={viewportId} onClick={() => moveSlide(-1)}>
                             <HiChevronLeft aria-hidden='true' />
                         </button>
                         <span className='projects-slide-position' role='status'>
                             {t('projects.slidePosition', { current: activeSlide + 1, total: slideCount })}
                         </span>
-                        <button
-                            type='button'
-                            aria-label={t('projects.nextProject')}
-                            aria-controls={viewportId}
-                            aria-disabled={activeSlide === slideCount - 1}
-                            onClick={() => goToSlide(activeSlide + 1)}
-                        >
+                        <button type='button' aria-label={t('projects.nextProject')} aria-controls={viewportId} onClick={() => moveSlide(1)}>
                             <HiChevronRight aria-hidden='true' />
                         </button>
                     </div>
                 )}
             </div>
-            {group.note && <p className='projects-group-note'>{group.note}</p>}
+            {group.note && <p className='projects-group-note reveal-init'>{group.note}</p>}
             <div
                 id={viewportId}
-                className='projects-slides'
                 ref={viewport}
+                className='projects-slides reveal-init stagger-1'
                 role='group'
-                aria-labelledby={id}
+                aria-labelledby={titleId}
                 tabIndex={slideCount > 1 ? 0 : undefined}
                 onKeyDown={handleKeyDown}
-                onScroll={event => {
-                    const { scrollLeft, clientWidth } = event.currentTarget;
-                    if (!clientWidth) return;
-
-                    setActiveSlide(Math.max(0, Math.min(slideCount - 1, Math.round(scrollLeft / clientWidth))));
-                }}
+                onScroll={handleScroll}
             >
-                {group.items.map((project, index) => {
+                {slides.map((project, position) => {
+                    const index = slideCount > 1 ? (position - 1 + slideCount) % slideCount : 0;
                     const screenshot = screenshotFor(project.title);
-                    const Card = project.url ? 'a' : 'article';
                     const stack = project.stack ?? [];
                     const stackGroups = project.groupedStack ? stack : [{ label: '', tools: stack.flatMap(group => group.tools) }];
+                    const isActive = index === activeSlide && (slideCount === 1 || (position > 0 && position <= slideCount));
 
                     return (
-                        <Card
-                            key={project.title}
-                            className={screenshot ? 'project-card project-card--with-image' : 'project-card'}
-                            href={project.url}
-                            tabIndex={project.url && index !== activeSlide ? -1 : undefined}
+                        <article
+                            key={`${position}-${project.title}`}
+                            className={`project-card${isActive ? ' project-card--active' : ''}`}
+                            aria-hidden={!isActive}
+                            onClick={!isActive ? () => scrollToSlide(position) : undefined}
                         >
                             {screenshot && (
                                 <div className='project-card-media'>
@@ -298,36 +375,37 @@ export default function ProjectSlideshow({ group, id }: { group: ProjectGroup; i
                                 </div>
                             )}
                             <div className='project-card-copy'>
-                                <h4 className='project-card-title'>
-                                    {project.title}
-                                    {project.url && <HiOutlineArrowUpRight aria-hidden='true' />}
-                                </h4>
+                                <h3 className='project-card-title'>
+                                    {project.url && isActive ? (
+                                        <a href={project.url}>{project.title}<HiOutlineArrowUpRight aria-hidden='true' /></a>
+                                    ) : project.title}
+                                </h3>
                                 {project.description && <p className='project-card-desc'>{project.description}</p>}
-                                        {project.role && (
-                                            <dl className='project-card-role'>
-                                                <dt>{t('projects.roleLabel')}</dt>
-                                                <dd><HiOutlineUser aria-hidden='true' />{project.role}</dd>
-                                            </dl>
-                                        )}
-                                        {stack.length > 0 && (
-                                            <div className='project-card-stack'>
-                                                <h5 className='project-card-stack-title'>{t('projects.stackLabel')}</h5>
-                                                {stackGroups.map(({ label, tools }) => (
-                                                    <div key={label} className='project-card-stack-group'>
-                                                        {label && <h6>{label}</h6>}
-                                                        <ul className='project-card-tools'>
-                                                            {tools.map(tool => {
-                                                                const name = tool.replace(/(?: (?:\d[\d.+]*|\([^)]*\)))+$/, '');
-                                                                const Icon = technologyIcons[name] ?? HiOutlineCodeBracket;
-                                                                return <li key={tool}><Icon aria-hidden='true' />{tool}</li>;
-                                                            })}
-                                                        </ul>
-                                                    </div>
-                                                ))}
+                                {project.role && (
+                                    <dl className='project-card-role'>
+                                        <dt>{t('projects.roleLabel')}</dt>
+                                        <dd><HiOutlineUser aria-hidden='true' />{project.role}</dd>
+                                    </dl>
+                                )}
+                                {stack.length > 0 && (
+                                    <div className='project-card-stack' role='region' tabIndex={isActive ? 0 : undefined} aria-label={t('projects.stackLabel')}>
+                                        <h4 className='project-card-stack-title'>{t('projects.stackLabel')}</h4>
+                                        {stackGroups.map(({ label, tools }) => (
+                                            <div key={label} className='project-card-stack-group'>
+                                                {label && <h5>{label}</h5>}
+                                                <ul className='project-card-tools'>
+                                                    {tools.map(tool => {
+                                                        const name = tool.replace(/(?: (?:\d[\d.+]*|\([^)]*\)))+$/, '');
+                                                        const Icon = technologyIcons[name] ?? HiOutlineCodeBracket;
+                                                        return <li key={tool}><Icon aria-hidden='true' />{tool}</li>;
+                                                    })}
+                                                </ul>
                                             </div>
-                                        )}
+                                        ))}
+                                    </div>
+                                )}
                             </div>
-                        </Card>
+                        </article>
                     );
                 })}
             </div>

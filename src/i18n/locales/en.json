@@ -217,7 +217,7 @@
     "operatingSystems": "Operating Systems & Containers"
   },
   "projects": {
-    "title": "Featured Projects:",
+    "title": "Featured Projects",
     "previousProject": "Previous project",
     "nextProject": "Next project",
     "slidePosition": "{{current}} of {{total}}",
@@ -225,7 +225,7 @@
     "stackLabel": "Stack",
     "groups": {
       "professional": {
-        "title": "Professional Work",
+        "title": "Professional Projects",
         "note": "Some professional projects cannot be shown publicly.",
         "items": [
           {
@@ -408,7 +408,7 @@
         ]
       },
       "side": {
-        "title": "Personal Side Projects",
+        "title": "Side Projects",
         "items": [
           {
             "title": "Pigeon",

@@ -217,7 +217,7 @@
     "operatingSystems": "OS・コンテナ"
   },
   "projects": {
-    "title": "開発したプロジェクト:",
+    "title": "開発したプロジェクト",
     "previousProject": "前のプロジェクト",
     "nextProject": "次のプロジェクト",
     "slidePosition": "{{current}} / {{total}}",

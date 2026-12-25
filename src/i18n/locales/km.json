@@ -217,7 +217,7 @@
     "operatingSystems": "Operating System និង Container"
   },
   "projects": {
-    "title": "គម្រោងដែលខ្ញុំបានធ្វើ:",
+    "title": "គម្រោងដែលខ្ញុំបានធ្វើ",
     "previousProject": "គម្រោងមុន",
     "nextProject": "គម្រោងបន្ទាប់",
     "slidePosition": "{{current}} / {{total}}",
