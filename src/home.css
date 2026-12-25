@@ -25,9 +25,15 @@ html {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
+  min-block-size: calc(75vh - var(--portfolio-header-offset));
+  min-block-size: calc(75svh - var(--portfolio-header-offset));
+  padding-block: clamp(16px, 3vh, 28px);
+}
+
+.page-content > #contact {
+  align-content: start;
   min-block-size: calc(100vh - var(--portfolio-header-offset));
   min-block-size: calc(100svh - var(--portfolio-header-offset));
-  padding-block: clamp(20px, 4vh, 40px);
 }
 
 /* ── Section Heading Standards ── */
