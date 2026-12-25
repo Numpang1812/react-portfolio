@@ -14,7 +14,7 @@ interface ExperienceItem {
     achievementGroup?: AchievementGroup;
     company: string;
     title: string;
-    description: string;
+    description?: string;
     period: string;
 }
 
@@ -220,18 +220,12 @@ function Experience() {
 
 function Achievement({ item }: { item: ExperienceItem }) {
     return (
-        <li>
-            <details className='achievement-item'>
-                <summary>
-                    <span className='achievement-copy'>
-                        <span className='achievement-title'>{item.title}</span>
-                        <span className='achievement-company'>{item.company}</span>
-                    </span>
-                    <span className='achievement-period'>{item.period}</span>
-                    <HiChevronDown className='achievement-chevron' aria-hidden='true' />
-                </summary>
-                <p>{item.description}</p>
-            </details>
+        <li className='achievement-item'>
+            <span className='achievement-copy'>
+                <span className='achievement-title'>{item.title}</span>
+                <span className='achievement-company'>{item.company}</span>
+            </span>
+            <span className='achievement-period'>{item.period}</span>
         </li>
     );
 }

@@ -333,19 +333,9 @@
 
 .achievement-item {
   min-width: 0;
-}
-
-.achievement-item summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 5px 8px;
+  gap: 5px;
   padding: 14px 0;
-  cursor: pointer;
-  list-style: none;
-}
-
-.achievement-item summary::-webkit-details-marker {
-  display: none;
 }
 
 .achievement-copy {
@@ -369,33 +359,7 @@
 }
 
 .achievement-period {
-  grid-column: 1;
-  grid-row: 2;
   color: var(--text-muted);
-}
-
-.achievement-chevron {
-  grid-column: 2;
-  grid-row: 1;
-  margin-top: 3px;
-  color: var(--text-secondary);
-  transition: transform 0.2s ease;
-}
-
-.achievement-item[open] .achievement-chevron {
-  transform: rotate(180deg);
-}
-
-.achievement-item p {
-  padding: 0 0 16px;
-  color: var(--text-secondary);
-  font-size: 0.84rem;
-  line-height: 1.6;
-}
-
-.achievement-item summary:focus-visible {
-  outline: 2px solid var(--accent-blue);
-  outline-offset: 3px;
 }
 
 /* Light mode adjustments */
