@@ -32,8 +32,7 @@ html {
 
 .page-content > #contact {
   align-content: start;
-  min-block-size: calc(100vh - var(--portfolio-header-offset));
-  min-block-size: calc(100svh - var(--portfolio-header-offset));
+  min-block-size: 0;
 }
 
 /* ── Section Heading Standards ── */
