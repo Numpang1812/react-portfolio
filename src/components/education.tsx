@@ -13,10 +13,10 @@ function Education() {
     }>;
 
     return (
-        <section className='education-container' id="education">
+        <section className='portfolio-section education-container' id="education" aria-labelledby='education-title'>
             <div className='section-heading-wrapper reveal-init'>
                 <span className='section-tag'>Background</span>
-                <h2 className='section-title'>{t('education.title')}</h2>
+                <h2 className='section-title' id='education-title'>{t('education.title')}</h2>
                 <div className='section-divider' />
             </div>
             <div className='education-cards-container'>

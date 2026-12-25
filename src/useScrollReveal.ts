@@ -2,26 +2,17 @@ import { useEffect } from 'react'
 
 export function useScrollReveal() {
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal-visible')
-          }
-        })
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
+    // Section boxes stay still while the content inside animates.
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('reveal-visible', entry.isIntersecting)
       }
-    )
+    }, { rootMargin: '-100px 0px -24px 0px' })
 
-    const elements = document.querySelectorAll('.reveal-init')
-    elements.forEach((el) => observer.observe(el))
-
-    return () => {
-      elements.forEach((el) => observer.unobserve(el))
-      observer.disconnect()
+    for (const section of document.querySelectorAll('.page-content > .portfolio-section')) {
+      observer.observe(section)
     }
+
+    return () => observer.disconnect()
   }, [])
 }

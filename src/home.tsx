@@ -29,6 +29,7 @@ import SeasonalParticles from './components/particles'
 import PangGPT from './components/PangGPT'
 import ProjectSlideshow, { type ProjectGroup } from './components/ProjectSlideshow'
 import { useScrollReveal } from './useScrollReveal'
+import { usePortfolioScroll } from './usePortfolioScroll'
 
 const DeepSeekIcon = () => (
     <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
@@ -116,9 +117,19 @@ const toolkit = {
     ],
 };
 
+const sectionLinks = [
+    { id: 'home', label: 'nav.home' },
+    { id: 'education', label: 'nav.education' },
+    { id: 'experience', label: 'nav.experience' },
+    { id: 'toolkit', label: 'nav.skills' },
+    { id: 'projects', label: 'nav.projects' },
+    { id: 'contact', label: 'nav.contact' },
+] as const;
+
 function Home() {
     const { t, i18n } = useTranslation();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const page = usePortfolioScroll();
     useTheme();
     useScrollReveal();
 
@@ -141,16 +152,16 @@ function Home() {
 
             <SeasonalParticles />
 
-            <main className='page-content'>
+            <main className='page-content' ref={page}>
                 {/* Hero Section */}
-                <section className='hero-section' id="home">
+                <section className='portfolio-section hero-section' id="home" aria-labelledby='intro-title'>
                     <div className='hero-layout'>
                         <div className='hero-content reveal-init'>
                             <div className='status-badge'>
                                 <span className='status-dot' />
                                 <span>Software Developer &bull; Junior @ AUPP</span>
                             </div>
-                            <h1 className='hero-title'>{t('home.greeting')}</h1>
+                            <h1 className='hero-title' id='intro-title'>{t('home.greeting')}</h1>
                             <p className='hero-subtitle'>{t('home.intro1')}</p>
                             <p className='hero-desc'>{t('home.intro2')}</p>
 
@@ -198,13 +209,14 @@ function Home() {
                 <ToolKit />
                 <Projects />
                 
-                <section className='main-footer' id="contact">
-                    <Footer />
+                <section className='portfolio-section' id="contact" aria-labelledby='contact-title'>
+                    <div className='main-footer'>
+                        <Footer />
+                    </div>
+                    <footer className='copyright-section'>
+                        <p className='copyright-text'>{t('copyright')}</p>
+                    </footer>
                 </section>
-                
-                <footer className='copyright-section'>
-                    <p className='copyright-text'>{t('copyright')}</p>
-                </footer>
             </main>
 
             <PangGPT />
@@ -291,21 +303,12 @@ function HomeHeader({ isMenuOpen, setIsMenuOpen }: { isMenuOpen: boolean, setIsM
 function NavigationBar() {
     const { t } = useTranslation();
 
-    const navItems = [
-        { label: t('nav.home'), href: "#home" },
-        { label: t('nav.education'), href: "#education" },
-        { label: t('nav.experience'), href: "#experience" },
-        { label: t('nav.skills'), href: "#toolkit" },
-        { label: t('nav.projects'), href: "#projects" },
-        { label: t('nav.contact'), href: "#contact" },
-    ];
-
     return (
         <nav className='nav-bar'>
             <ul className='nav-list'>
-                {navItems.map((item) => (
-                    <li key={item.label} className='nav-item'>
-                        <a href={item.href}>{item.label}</a>
+                {sectionLinks.map(({ id, label }) => (
+                    <li key={id} className='nav-item'>
+                        <a href={`#${id}`}>{t(label)}</a>
                     </li>
                 ))}
             </ul>
@@ -316,28 +319,19 @@ function NavigationBar() {
 function MobileNavDrawer({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) {
     const { t } = useTranslation();
 
-    const navItems = [
-        { label: t('nav.home'), href: "#home" },
-        { label: t('nav.education'), href: "#education" },
-        { label: t('nav.experience'), href: "#experience" },
-        { label: t('nav.skills'), href: "#toolkit" },
-        { label: t('nav.projects'), href: "#projects" },
-        { label: t('nav.contact'), href: "#contact" },
-    ];
-
     return (
-        <div className={`mobile-nav-drawer ${isOpen ? 'open' : ''}`}>
-            {navItems.map((item) => (
+        <nav className={`mobile-nav-drawer ${isOpen ? 'open' : ''}`}>
+            {sectionLinks.map(({ id, label }) => (
                 <a 
-                    key={item.label} 
-                    href={item.href} 
+                    key={id}
+                    href={`#${id}`}
                     className="mobile-nav-item"
                     onClick={onClose}
                 >
-                    {item.label}
+                    {t(label)}
                 </a>
             ))}
-        </div>
+        </nav>
     );
 }
 
@@ -367,10 +361,10 @@ function ToolKit() {
     const categories = Object.keys(toolkit);
 
     return (
-        <section className='toolkit-container' id="toolkit">
+        <section className='portfolio-section toolkit-container' id="toolkit" aria-labelledby='toolkit-title'>
             <div className='section-heading-wrapper reveal-init'>
                 <span className='section-tag'>Expertise</span>
-                <h2 className='section-title'>{t('toolkit.title')}</h2>
+                <h2 className='section-title' id='toolkit-title'>{t('toolkit.title')}</h2>
                 <div className='section-divider' />
             </div>
 
@@ -422,21 +416,14 @@ function ToolKit() {
 function Projects() {
     const { t } = useTranslation();
 
-    const groups = t('projects.groups', { returnObjects: true }) as Record<string, ProjectGroup>;
+    const groups = t('projects.groups', { returnObjects: true }) as Record<'professional' | 'side' | 'collaboration', ProjectGroup>;
 
     return (
-        <section className='projects-container' id="projects">
-            <div className='section-heading-wrapper reveal-init'>
-                <h2 className='section-title'>{t('projects.title')}</h2>
-                <div className='section-divider' />
-            </div>
-
-            <div className='projects-groups'>
-                {Object.entries(groups).map(([key, group]) => (
-                    <ProjectSlideshow key={key} id={`projects-${key}`} group={group} />
-                ))}
-            </div>
-        </section>
+        <>
+            <ProjectSlideshow id='projects' group={groups.professional} label={t('projects.title')} />
+            <ProjectSlideshow id='projects-side' group={groups.side} />
+            <ProjectSlideshow id='projects-collaboration' group={groups.collaboration} />
+        </>
     )
 }
 
@@ -515,7 +502,7 @@ function Footer() {
                 <HiOutlineGlobeAlt className='globe-icon' />
                 <span>Let's collaborate</span>
             </div>
-            <h2 className='footer-heading'>{t('footer.title')}</h2>
+            <h2 className='footer-heading' id='contact-title'>{t('footer.title')}</h2>
             <p className='footer-contact-info'>
                 <span>Email: <a href="mailto:pang.jpsoen@gmail.com">pang.jpsoen@gmail.com</a></span>
                 <span className='footer-info-dot'>&bull;</span>
