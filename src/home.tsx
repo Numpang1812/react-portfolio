@@ -23,7 +23,7 @@ import {
     HiOutlineCheck,
     HiOutlineGlobeAlt, HiOutlineBanknotes, HiOutlineCircleStack, HiOutlineQrCode
 } from 'react-icons/hi2'
-import CV from './assets/CV 2026.pdf'
+import CV from './assets/CV 2027.pdf'
 import { useTheme } from './useTheme'
 import SeasonalParticles from './components/particles'
 import PangGPT from './components/PangGPT'
