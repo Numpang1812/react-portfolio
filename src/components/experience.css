@@ -2,10 +2,144 @@
   padding: 40px 0 50px;
 }
 
+.projects-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  scrollbar-width: none;
+}
+
+.projects-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.projects-tab:hover {
+  color: var(--text-primary);
+  border-color: var(--border-glow);
+}
+
+.projects-tab.active {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.projects-tab:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.projects-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.projects-tab.active .projects-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
 .experience-cards-container {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.experience-cards-container[hidden] {
+  display: none;
+}
+
+.experience-empty {
+  margin: 0;
+  padding: 20px 24px;
+  border: 1px dashed var(--border-color);
+  border-radius: 18px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.experience-timeline {
+  position: relative;
+}
+
+.experience-timeline::before {
+  content: '';
+  position: absolute;
+  left: 21px;
+  top: 42px;
+  bottom: 42px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue), var(--border-color));
+  opacity: 0.6;
+}
+
+.experience-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+}
+
+.experience-timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 20px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--badge-border);
+  color: var(--accent-cyan);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.experience-timeline-item:hover .experience-timeline-marker {
+  transform: scale(1.06);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.experience-timeline-item .experience-card {
+  flex: 1;
+  min-width: 0;
 }
 
 .experience-card {
@@ -159,6 +293,115 @@
   border-top: 1px solid var(--border-subtle);
 }
 
+.achievement-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.achievement-group {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background: var(--bg-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.achievement-group h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 3.2em;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--accent-cyan);
+  font-size: 1.08rem;
+  line-height: 1.4;
+}
+
+.achievement-group h3 svg {
+  flex: none;
+  margin-top: 2px;
+  font-size: 1.15rem;
+}
+
+.achievement-list {
+  list-style: none;
+}
+
+.achievement-list li + li {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.achievement-item {
+  min-width: 0;
+}
+
+.achievement-item summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 8px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.achievement-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.achievement-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+
+.achievement-title {
+  color: var(--text-primary);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.achievement-company,
+.achievement-period {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.achievement-period {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--text-muted);
+}
+
+.achievement-chevron {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  transition: transform 0.2s ease;
+}
+
+.achievement-item[open] .achievement-chevron {
+  transform: rotate(180deg);
+}
+
+.achievement-item p {
+  padding: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.achievement-item summary:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
 /* Light mode adjustments */
 .light .experience-card {
   box-shadow: 0 4px 20px rgba(61, 32, 18, 0.05);
@@ -168,9 +411,32 @@
   box-shadow: 0 10px 28px rgba(61, 32, 18, 0.1);
 }
 
+@media (max-width: 860px) {
+  .achievement-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .achievement-group h3 {
+    min-height: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .experience-card {
     padding: 16px 18px;
+  }
+  .experience-timeline-item {
+    gap: 12px;
+  }
+  .experience-timeline::before {
+    left: 17px;
+    top: 34px;
+    bottom: 34px;
+  }
+  .experience-timeline-marker {
+    width: 36px;
+    height: 36px;
+    margin-top: 16px;
+    font-size: 1rem;
   }
   .experience-topline {
     flex-direction: column;

@@ -15,44 +15,175 @@
   },
   "experience": {
     "title": "仕事経歴:",
+    "achievementGroups": {
+      "hosting": "司会・イベント運営",
+      "competitions": "大会・コンペティション",
+      "volunteering": "ボランティア活動"
+    },
     "showDescription": "仕事内容を表示 ▼",
     "hideDescription": "仕事内容を非表示 ▲",
+    "categories": {
+      "professional": "実務経験",
+      "side": "サイドプロジェクト",
+      "voluntary": "ボランティア活動・その他の実績"
+    },
+    "empty": "まだ登録されていません。",
     "items": [
       {
+        "category": "professional",
         "company": "SBI Ly Hour 銀行",
         "title": "ソフトウェア開発インターン",
         "period": "5月 2024 - 1月 2025",
-        "description": "銀行の内部Webアプリケーション開発プロジェクト2つを管理しました。HTML、CSS、JavaScript、Node.js、MongoDB、AWS S3を使用したフルスタック開発に従事しました。"
+        "description": "銀行の内部Webアプリケーション2件のプロジェクトを管理し、HTML、CSS、JavaScript、Node.js、MongoDB、AWS S3を用いたフルスタック開発に従事しました。"
       },
       {
+        "category": "professional",
         "company": "NextMake 株式会社",
         "title": "フルスタック開発インターン",
         "period": "9月 2025 - 1月 2026",
-        "description": "シニア開発者を支援してLaravelを使用したWebベースアプリケーションを構築しました。PHP、Blade、MySQL、Git、Bootstrapを使用したフルスタック開発に従事しました。"
+        "description": "シニア開発者のサポートのもとLaravelでWebアプリケーションを構築し、PHP、Blade、MySQL、Git、Bootstrapを用いたフルスタック開発を担当しました。"
       },
       {
+        "category": "professional",
+        "company": "Japanese IT Pathway Program",
+        "title": "日本語講師",
+        "period": "5月 2026 - 7月 2026",
+        "description": "AUPPのJapanese IT Pathway Programにおける日本語クラスのサポート講師として、CADTとAUPPの学生を指導しました。"
+      },
+      {
+        "category": "professional",
         "company": "NextMake 株式会社",
         "title": "ソフトウェア開発インターン",
         "period": "5月 2026 - 現在",
-        "description": "開発チームのリーダーとして3つの異なるWebアプリケーションプロジェクトを進行中です。Twig、PHP、MySQL、CloudFlare、認証サービスを使用したフルスタック開発に従事しています。"
+        "description": "開発チームのリーダーとして3件のWebアプリケーションプロジェクトを推進し、Twig、PHP、MySQL、Cloudflare、認証サービスを用いたフルスタック開発に携わっています。"
       },
       {
+        "category": "side",
+        "company": "UME Kampong Cham",
+        "title": "AIワークショップ講師",
+        "period": "12月 2024",
+        "description": "UMEの学生を対象に、ChatGPTや各種AIツールを活用して生産性を高める方法を学ぶ2日間のワークショップを実施しました。"
+      },
+      {
+        "category": "side",
         "company": "反汚職ユニット (ACU)",
         "title": "BacII 高等学校卒業試験 監視員・観察員",
         "period": "8月 2026",
-        "description": "2026年BacII全国高等学校卒業試験のACU公式観察員として任命。試験監視員を指揮・監督し、国家規則の誠実な遵守を徹底すると共に、日次報告書を作成・提出しました。"
+        "description": "2026年BacII全国高等学校卒業試験のACU公式観察員として、試験監督員の監督、国家規程への誠実な遵守の徹底、および日次報告書の作成を担当しました。"
       },
       {
+        "category": "professional",
         "company": "KhmerSabai",
         "title": "ジュニア開発者",
         "period": "8月 2026 - 現在",
-        "description": "プノンペンの観光スポットを探したり、チケットを購入したりできるモバイルアプリ「KhmerSabai」の開発に携わっています。"
+        "description": "プノンペンの観光スポット検索やチケット購入ができるモバイルアプリ「KhmerSabai」の開発に携わっています。"
       },
       {
+        "category": "side",
         "company": "MVU-UME Election System",
         "title": "単独開発担当",
         "period": "12月 2026",
-        "description": "単発のプロジェクトとして、MVU-UMEの選挙システムを一人で開発しました。"
+        "description": "単発のプロジェクトとして、MVU-UME選挙システムを一人で開発しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "Smile Society Foundation",
+        "title": "司会者",
+        "period": "4月 2024",
+        "description": "Smile Society FoundationとCultura Bay Night MarketがThe Elyseeで開催した、恵まれない子どもたちを支援するチャリティラン「Sangkran Run for Charity」の司会を務めました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "Beyond The Street Halloween 2024",
+        "title": "司会者",
+        "period": "10月 2024",
+        "description": "Beyond The Street Halloween 2024の司会者として、イベント全体の進行と演出、アクティビティの調整を担当しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "AUPP Water Festival 2024",
+        "title": "司会者",
+        "period": "11月 2024",
+        "description": "AUPP Water Festival 2024の司会者として、学生ブース、伝統的なゲーム、文化公演、灯籠流しを含む一日のプログラムを進行しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "YIGF Debate Competition 2024",
+        "title": "準優勝",
+        "period": "11月 2024",
+        "description": "YIGF Debate Competition 2024で準優勝しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "volunteering",
+        "company": "AUPP 学生自治会",
+        "title": "代表メンバー",
+        "period": "12月 2024 - 6月 2025",
+        "description": "AUPP学生自治会のEPP代表メンバーとして、事務作業やイベント調整を担当しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "Cambodian Debate League Season 3",
+        "title": "準優勝",
+        "period": "12月 2024",
+        "description": "Cambodian Debate Leagueのシーズン3で準優勝しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "volunteering",
+        "highlight": true,
+        "company": "AUPP Debate Society",
+        "title": "事務総長",
+        "period": "1月 2025 - 1月 2026",
+        "description": "ディベートクラブのイベント企画全般を担当し、AUPP Debate Open 2025ではロジスティクス責任者として調整を行いました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "AUPP Songkran 2025",
+        "title": "司会者",
+        "period": "4月 2025",
+        "description": "AUPPの丸一日にわたるSangkran 2025の司会者として、伝統的なゲーム、文化公演、学生による発表を進行しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "7th AICHR Youth Debate on Human Rights",
+        "title": "カンボジア代表（デモンストレーター）",
+        "period": "9月 2025",
+        "description": "第7回AICHR人権ユースディベートで、カンボジア代表のデモンストレーターとして参加しました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "highlight": true,
+        "icon": "trophy",
+        "company": "Ministry of Commerce Youth Debate 2025",
+        "title": "優勝",
+        "period": "9月 2025",
+        "description": "Ministry of Commerce Youth Debate 2025で、AUPP代表として国内最優秀チームの一員となりました。"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "highlight": true,
+        "icon": "microphone",
+        "company": "Undokai Charity Event 2026",
+        "title": "ヘッドMC",
+        "period": "11月 2026",
+        "description": "AUPPスポーツグラウンドで開催されたCharity Undokai 2026のヘッドMCとして、Kizunaをテーマにした日本式運動会の進行を担当し、Orphans Care And Training Organizationへの募金活動を盛り上げました。"
       }
     ]
   },

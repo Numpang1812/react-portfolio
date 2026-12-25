@@ -15,44 +15,175 @@
   },
   "experience": {
     "title": "បទពិសោធន៍ការងារ:",
+    "achievementGroups": {
+      "hosting": "អ្នកដឹកនាំកម្មវិធី និងអ្នកសម្របសម្រួល",
+      "competitions": "ការប្រកួត",
+      "volunteering": "ការងារស្ម័គ្រចិត្ត"
+    },
     "showDescription": "ព័ត័មានបន្ថែម ▼",
     "hideDescription": "បិទព័ត័មានបន្ថែម ▲",
+    "categories": {
+      "professional": "ការងារវិជ្ជាជីវៈ",
+      "side": "គម្រោងក្រៅម៉ោង",
+      "voluntary": "ការងារស្ម័គ្រចិត្ត និងសមិទ្ធផលផ្សេងៗ"
+    },
+    "empty": "មិនទាន់មានព័ត៌មាននៅឡើយទេ។",
     "items": [
       {
+        "category": "professional",
         "company": "ធនគារ​ SBI Ly Hour",
         "title": "អ្នកបង្កើតកម្មវិធីសូហ្វវែរ",
         "period": "ឧសភា​ 2024 - មករា​ 2025",
-        "description": "គ្រប់គ្រងគម្រោងអភិវឌ្ឍកម្មវិធីបណ្តាញខាងក្នុងសម្រាប់ធនាគារចំនួន២។ ធ្វើការអភិវឌ្ឍ Full-Stack ដោយប្រើ HTML, CSS, JavaScript, Node.js, MongoDB និង AWS S3។"
+        "description": "គ្រប់គ្រងគម្រោងកម្មវិធីបណ្តាញខាងក្នុងចំនួនពីរសម្រាប់ធនាគារ ដោយចូលរួមអភិវឌ្ឍ Full-Stack ជាមួយ HTML, CSS, JavaScript, Node.js, MongoDB និង AWS S3។"
       },
       {
+        "category": "professional",
         "company": "NextMake Inc.",
         "title": "អ្នកអភិវឌ្ឍកម្មវិធីសុសវែរ",
         "period": "កញ្ញា​ 2025 - មករា​ 2026",
-        "description": "ជាអ្នកអភិវឌ្ឍ Full-Stack ក្នុងការបង្កើតកម្មវិធីបណ្តាញដោយប្រើ Laravel។ ធ្វើការអភិវឌ្ឍពេញលេញដោយប្រើ PHP, Blade, MySQL, Git និង Bootstrap។"
+        "description": "ជួយអ្នកអភិវឌ្ឍន៍ជាន់ខ្ពស់ក្នុងការបង្កើតកម្មវិធីបណ្តាញដោយប្រើ Laravel និងចូលរួមអភិវឌ្ឍ Full-Stack ជាមួយ PHP, Blade, MySQL, Git និង Bootstrap។"
       },
       {
+        "category": "professional",
+        "company": "Japanese IT Pathway Program",
+        "title": "គ្រូបង្រៀនភាសាជប៉ុន",
+        "period": "ឧសភា 2026 - កក្កដា 2026",
+        "description": "បម្រើការជាគ្រូជំនួយក្នុងថ្នាក់ភាសាជប៉ុននៃកម្មវិធី Japanese IT Pathway Program នៅ AUPP ដោយបង្រៀននិស្សិតមកពី CADT និង AUPP។"
+      },
+      {
+        "category": "professional",
         "company": "NextMake Inc.",
         "title": "អ្នកអភិវឌ្ឍកម្មវិធីសូហ្វវែរ",
         "period": "ឧសភា​ 2026 - បច្ចុប្បន្ន",
-        "description": "កំពុងដឹកនាំគម្រោងអភិវឌ្ឍកម្មវិធីលើWebផ្សេងៗគ្នាចំនួន៣។ ធ្វើការអភិវឌ្ឍ Full-Stack ដោយប្រើ Twig, PHP, MySQL, CloudFlare និង Authentication Services។"
+        "description": "ដឹកនាំក្រុមអភិវឌ្ឍន៍លើគម្រោងកម្មវិធីបណ្តាញចំនួនបី ដោយធ្វើការអភិវឌ្ឍ Full-Stack ជាមួយ Twig, PHP, MySQL, Cloudflare និងសេវាកម្មផ្ទៀងផ្ទាត់អត្តសញ្ញាណ។"
       },
       {
+        "category": "side",
+        "company": "UME Kampong Cham",
+        "title": "សាស្ត្រាចារ្យសិក្ខាសាលា AI",
+        "period": "ធ្នូ 2024",
+        "description": "ដឹកនាំសិក្ខាសាលារយៈពេលពីរថ្ងៃសម្រាប់និស្សិត UME ស្តីពីការប្រើប្រាស់ ChatGPT និងឧបករណ៍ AI ផ្សេងៗ ដើម្បីបង្កើនផលិតភាព។"
+      },
+      {
+        "category": "side",
         "company": "អង្គភាពប្រឆាំងអំពើពុករលួយ (ACU)",
         "title": "អ្នកសង្កេតការណ៍ការប្រឡងសញ្ញាបត្រទុតិយភូមិ (BacII)",
         "period": "សីហា 2026",
-        "description": "ត្រូវបានតែងតាំងជាអ្នកសង្កេតការណ៍ផ្លូវការរបស់អង្គភាព ACU សម្រាប់ការប្រឡងសញ្ញាបត្រទុតិយភូមិឆ្នាំ ២០២៦។ ទទួលខុសត្រូវលើការត្រួតពិនិត្យ និងតាមដានសកម្មភាពរបស់អ្នកអនុរក្ស ធានាតម្លាភាព និងភាពត្រឹមត្រូវតាមបទបញ្ជាផ្ទៃក្នុង ព្រមទាំងរៀបចំរបាយការណ៍ប្រចាំថ្ងៃជូនប្រធានថ្នាក់ដឹកនាំ។"
+        "description": "បម្រើការជាអ្នកសង្កេតការណ៍ផ្លូវការរបស់អង្គភាព ACU សម្រាប់ការប្រឡងសញ្ញាបត្រទុតិយភូមិឆ្នាំ 2026 ដោយត្រួតពិនិត្យអ្នកអនុរក្ស ធានាតម្លាភាព និងការអនុលោមតាមបទបញ្ជាជាតិ ព្រមទាំងរៀបចំរបាយការណ៍ឧបទ្ទវហេតុប្រចាំថ្ងៃ។"
       },
       {
+        "category": "professional",
         "company": "KhmerSabai",
         "title": "អ្នកអភិវឌ្ឍកម្មវិធីកម្រិតដំបូង",
         "period": "សីហា 2026 - បច្ចុប្បន្ន",
-        "description": "ចូលរួមអភិវឌ្ឍកម្មវិធីទូរស័ព្ទ KhmerSabai ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់ទិញសំបុត្រ និងស្វែងរកតំបន់ទេសចរណ៍នៅរាជធានីភ្នំពេញ។"
+        "description": "ចូលរួមអភិវឌ្ឍកម្មវិធីទូរស័ព្ទ KhmerSabai ដែលជួយអ្នកប្រើប្រាស់ទិញសំបុត្រ និងស្វែងរកតំបន់ទេសចរណ៍នៅរាជធានីភ្នំពេញ។"
       },
       {
+        "category": "side",
         "company": "MVU-UME Election System",
         "title": "អ្នកអភិវឌ្ឍគម្រោងតែម្នាក់ឯង",
         "period": "ធ្នូ 2026",
         "description": "អភិវឌ្ឍប្រព័ន្ធបោះឆ្នោត MVU-UME ដោយខ្លួនឯង ជាគម្រោងដែលអនុវត្តតែម្តង។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "Smile Society Foundation",
+        "title": "អ្នកដឹកនាំកម្មវិធី",
+        "period": "មេសា 2024",
+        "description": "បម្រើការជាអ្នកដឹកនាំកម្មវិធីសម្រាប់ Sangkran Run for Charity ជាការរត់ដើម្បីសប្បុរសធម៌ដែលរៀបចំដោយមូលនិធិ Smile Society Foundation និង Cultura Bay Night Market នៅ The Elysee ដើម្បីជួយកុមារក្រីក្រ។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "Beyond The Street Halloween 2024",
+        "title": "អ្នកដឹកនាំកម្មវិធី",
+        "period": "តុលា 2024",
+        "description": "ទទួលបន្ទុកដឹកនាំ និងសម្របសម្រួលកម្មវិធីក្នុងនាមជាអ្នកដឹកនាំកម្មវិធីសម្រាប់ Beyond The Street Halloween 2024 ដោយណែនាំការសម្តែង និងសកម្មភាពផ្សេងៗពេញកម្មវិធី។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "AUPP Water Festival 2024",
+        "title": "អ្នកដឹកនាំកម្មវិធី",
+        "period": "វិច្ឆិកា 2024",
+        "description": "បម្រើការជាអ្នកដឹកនាំកម្មវិធីសម្រាប់ពិធីបុណ្យអុំទូក AUPP 2024 ដោយដឹកនាំកម្មវិធីពេញមួយថ្ងៃ រួមមានស្តង់និស្សិត ល្បែងប្រពៃណី ការសម្តែងវប្បធម៌ និងពិធីបណ្តែតប្រទីប។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "YIGF Debate Competition 2024",
+        "title": "ជើងឯករង",
+        "period": "វិច្ឆិកា 2024",
+        "description": "បានឈ្នះចំណាត់ថ្នាក់ជើងឯករងក្នុងការប្រកួត YIGF Debate Competition 2024។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "volunteering",
+        "company": "សមាគមរដ្ឋាភិបាលនិស្សិត AUPP",
+        "title": "សមាជិកតំណាង",
+        "period": "ធ្នូ 2024 - មិថុនា 2025",
+        "description": "បម្រើការជាសមាជិកតំណាង EPP នៃសមាគមរដ្ឋាភិបាលនិស្សិត AUPP ដោយទទួលបន្ទុកកិច្ចការរដ្ឋបាល និងការសម្របសម្រួលព្រឹត្តិការណ៍។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "Cambodian Debate League Season 3",
+        "title": "ជើងឯករង",
+        "period": "ធ្នូ 2024",
+        "description": "បានឈ្នះចំណាត់ថ្នាក់ជើងឯករងក្នុងរដូវកាលទី៣ នៃ Cambodian Debate League។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "volunteering",
+        "highlight": true,
+        "company": "សមាគមជជែកដេញដោល AUPP",
+        "title": "អគ្គលេខាធិការ",
+        "period": "មករា 2025 - មករា 2026",
+        "description": "ទទួលបន្ទុកការរៀបចំព្រឹត្តិការណ៍ទាំងអស់របស់សមាគមជជែកដេញដោល AUPP និងបម្រើការជាប្រធានផ្នែកភស្តុភារ (Head of Logistics) សម្រាប់ព្រឹត្តិការណ៍ AUPP Debate Open 2025។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "AUPP Songkran 2025",
+        "title": "អ្នកដឹកនាំកម្មវិធី",
+        "period": "មេសា 2025",
+        "description": "បម្រើការជាអ្នកដឹកនាំកម្មវិធីសម្រាប់ពិធីបុណ្យសង្ក្រាន្ត AUPP 2025 ដែលជាកម្មវិធីពេញមួយថ្ងៃ ដោយដឹកនាំល្បែងប្រពៃណី ការសម្តែងវប្បធម៌ និងការបង្ហាញស្នាដៃនិស្សិត។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "7th AICHR Youth Debate on Human Rights",
+        "title": "តំណាងកម្ពុជា (Demonstrator)",
+        "period": "កញ្ញា 2025",
+        "description": "បានតំណាងប្រទេសកម្ពុជាជាអ្នកបង្ហាញក្នុងការជជែកដេញដោលយុវជន AICHR លើការពារសិទ្ធិមនុស្សលើកទី៧។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "highlight": true,
+        "icon": "trophy",
+        "company": "Ministry of Commerce Youth Debate 2025",
+        "title": "ជើងឯក",
+        "period": "កញ្ញា 2025",
+        "description": "បានតំណាង AUPP ជាផ្នែកមួយនៃក្រុមដ៏ល្អបំផុតប្រចាំប្រទេសក្នុងការប្រកួត Ministry of Commerce Youth Debate 2025។"
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "highlight": true,
+        "icon": "microphone",
+        "company": "Undokai Charity Event 2026",
+        "title": "ប្រធានអ្នកដឹកនាំកម្មវិធី",
+        "period": "វិច្ឆិកា 2026",
+        "description": "បម្រើការជាប្រធានអ្នកដឹកនាំកម្មវិធីសម្រាប់ Charity Undokai 2026 នៅទីលានកីឡា AUPP ដោយដឹកនាំកម្មវិធីនៃពិធីបុណ្យកីឡាជប៉ុនដែលប្រារព្ធ Kizuna និងរៃអង្គាសប្រាក់ឧបត្ថម្ភជូនអង្គការ Orphans Care And Training Organization។"
       }
     ]
   },

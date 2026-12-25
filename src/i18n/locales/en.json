@@ -15,44 +15,175 @@
   },
   "experience": {
     "title": "Work Experience:",
+    "achievementGroups": {
+      "hosting": "Emcee & Event Coordinator",
+      "competitions": "Competitions",
+      "volunteering": "Volunteering"
+    },
     "showDescription": "Show Job Description ▼",
     "hideDescription": "Hide Job Description ▲",
+    "categories": {
+      "professional": "Professional Work",
+      "side": "Side Projects",
+      "voluntary": "Voluntary Work & Other Achievements"
+    },
+    "empty": "No entries yet.",
     "items": [
       {
+        "category": "professional",
         "company": "SBI Ly Hour Bank Plc.",
         "title": "Software Developer Intern",
         "period": "May 2024 - January 2025",
-        "description": "Managed two internal web application development projects for the bank. Worked on full-stack development with HTML, CSS, JavaScript, Node.js, MongoDB, and AWS S3."
+        "description": "Managed two internal web application projects for the bank, contributing to full-stack development with HTML, CSS, JavaScript, Node.js, MongoDB, and AWS S3."
       },
       {
+        "category": "professional",
         "company": "NextMake Inc.",
         "title": "Full-Stack Developer Trainee",
         "period": "September 2025 - January 2026",
-        "description": "Assisted senior developers in building web-based applications with Laravel. Worked on full-stack development with PHP, Blade, MySQL, Git, and Bootstrap."
+        "description": "Supported senior developers in building web applications with Laravel, contributing to full-stack development using PHP, Blade, MySQL, Git, and Bootstrap."
       },
       {
+        "category": "professional",
+        "company": "Japanese IT Pathway Program",
+        "title": "Japanese Instructor",
+        "period": "May 2026 - July 2026",
+        "description": "Served as a support teacher for Japanese classes in the Japanese IT Pathway Program at AUPP, teaching students from CADT and AUPP."
+      },
+      {
+        "category": "professional",
         "company": "NextMake Inc.",
         "title": "Software Developer Intern",
         "period": "May 2026 - Present",
-        "description": "Undergoing three different web application projects as a leader of the development team. Working on full-stack development with Twig, PHP, MySQL, CloudFlare, and Authentication Services."
+        "description": "Leading the development team across three web application projects, with full-stack work using Twig, PHP, MySQL, Cloudflare, and authentication services."
       },
       {
+        "category": "side",
+        "company": "UME Kampong Cham",
+        "title": "AI Workshop Lecturer",
+        "period": "December 2024",
+        "description": "Delivered a two-day workshop for UME students on using ChatGPT and other AI tools to boost productivity."
+      },
+      {
+        "category": "side",
         "company": "Anti Corruption Unit (ACU)",
         "title": "BacII Exam Observer / Invigilator",
         "period": "August 2026",
-        "description": "Appointed as an official ACU observer for the 2026 BacII National High School Examinations. Supervised exam invigilators to ensure integrity, compliance with national regulations, and prepared comprehensive daily incident reports."
+        "description": "Served as an official ACU observer for the 2026 BacII National High School Examinations, supervising invigilators to ensure integrity and compliance with national regulations while preparing daily incident reports."
       },
       {
+        "category": "professional",
         "company": "KhmerSabai",
         "title": "Junior Developer",
         "period": "August 2026 - Present",
-        "description": "Contribute to the KhmerSabai mobile app, which lets users buy tickets and discover tourist attractions in Phnom Penh."
+        "description": "Contributing to the KhmerSabai mobile app, which helps users buy tickets and discover tourist attractions in Phnom Penh."
       },
       {
+        "category": "side",
         "company": "MVU-UME Election System",
         "title": "Solo Project Developer",
         "period": "December 2026",
         "description": "Independently developed the MVU-UME Election System as a one-time project."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "Smile Society Foundation",
+        "title": "Emcee",
+        "period": "April 2024",
+        "description": "Served as emcee for the Sangkran Run for Charity, a charity run organized by Smile Society Foundation and Cultura Bay Night Market at The Elysee to support underprivileged children."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "Beyond The Street Halloween 2024",
+        "title": "Emcee",
+        "period": "October 2024",
+        "description": "Hosted and coordinated the program as emcee for Beyond The Street Halloween 2024, guiding performances and activities throughout the event."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "AUPP Water Festival 2024",
+        "title": "Emcee",
+        "period": "November 2024",
+        "description": "Served as emcee for AUPP's Water Festival 2024, hosting a full day of student booths, traditional games, cultural performances, and the lantern floating ceremony."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "YIGF Debate Competition 2024",
+        "title": "Runner Up",
+        "period": "November 2024",
+        "description": "Finished as runner-up at the YIGF Debate Competition 2024."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "volunteering",
+        "company": "AUPP Student Government Association",
+        "title": "Representative Member",
+        "period": "December 2024 - June 2025",
+        "description": "Served as an EPP representative member of the Student Government Association, handling administrative tasks and coordinating events."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "Cambodian Debate League Season 3",
+        "title": "Runner Up",
+        "period": "December 2024",
+        "description": "Finished as runner-up in Season 3 of the Cambodian Debate League."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "volunteering",
+        "highlight": true,
+        "company": "AUPP Debate Society",
+        "title": "Secretary General",
+        "period": "January 2025 - January 2026",
+        "description": "Handled all event planning for the debate club and served as Head of Logistics for AUPP Debate Open 2025."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "icon": "microphone",
+        "company": "AUPP Songkran 2025",
+        "title": "Emcee",
+        "period": "April 2025",
+        "description": "Served as emcee for AUPP's full-day Songkran 2025 celebration, guiding traditional games, cultural performances, and student showcases."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "icon": "trophy",
+        "company": "7th AICHR Youth Debate on Human Rights",
+        "title": "Cambodian Representative Demonstrator",
+        "period": "September 2025",
+        "description": "Represented Cambodia as a demonstrator in the 7th AICHR Youth Debate on Human Rights."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "competitions",
+        "highlight": true,
+        "icon": "trophy",
+        "company": "Ministry of Commerce Youth Debate 2025",
+        "title": "Champion",
+        "period": "September 2025",
+        "description": "Represented AUPP as part of the best team in the country at the Ministry of Commerce Youth Debate 2025."
+      },
+      {
+        "category": "voluntary",
+        "achievementGroup": "hosting",
+        "highlight": true,
+        "icon": "microphone",
+        "company": "Undokai Charity Event 2026",
+        "title": "Head Emcee",
+        "period": "November 2026",
+        "description": "Served as head emcee for Charity Undokai 2026 at AUPP Sports Field, leading the event program for a Japanese sports festival celebrating Kizuna and raising funds for the Orphans Care And Training Organization."
       }
     ]
   },
