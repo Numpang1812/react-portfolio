@@ -66,7 +66,7 @@ const technologyIcons: Record<string, IconType> = {
     React: SiReact,
     'React Native': SiReact,
     TypeScript: SiTypescript,
-    'ACLEDA ToanchetPayment': HiOutlineBanknotes,
+    'Toanchet Pay API': HiOutlineBanknotes,
     KHQR: HiOutlineQrCode,
     Gradle: SiGradle,
     Discord: SiDiscord,

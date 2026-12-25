@@ -76,14 +76,14 @@
   "toolkit": {
     "title": "ឧបករណ៍​កូដដែលខ្ញុំចេះប្រើ:",
     "languages": "ភាសាកូដ",
-    "frameworks": "Framework",
+    "frameworks": "ឧបករណ៍ Build និង Framework",
+    "aiTools": "ឧបករណ៍ AI",
     "databases": "Database",
-    "devOps": "DevOps",
-    "cloudServices": "Cloud Service",
+    "devOps": "DevOps និង Hosting",
+    "cloudServices": "Cloud និង Database Service",
     "apiIntegrations": "ការរួមបញ្ចូល API",
     "authenticationServices": "Authentication Service",
-    "operatingSystems": "Operating System",
-    "containers": "Container"
+    "operatingSystems": "Operating System និង Container"
   },
   "projects": {
     "title": "គម្រោងដែលខ្ញុំបានធ្វើ:",
@@ -123,7 +123,7 @@
                   "Cloudflare R2"
                 ]
               },
-              { "label": "ការរួមបញ្ចូល API", "tools": ["ACLEDA ToanchetPayment", "KHQR", "Discord", "Telegram", "Resend"] },
+              { "label": "ការរួមបញ្ចូល API", "tools": ["Toanchet Pay API", "KHQR", "Discord", "Telegram", "Resend"] },
               {
                 "label": "ផ្ទាំងគ្រប់គ្រង",
                 "tools": [

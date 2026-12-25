@@ -76,14 +76,14 @@
   "toolkit": {
     "title": "使える技術:",
     "languages": "言語",
-    "frameworks": "フレームワーク",
+    "frameworks": "ビルドツール・フレームワーク",
+    "aiTools": "AIツール",
     "databases": "データベース",
-    "devOps": "DevOps",
-    "cloudServices": "クラウドサービス",
+    "devOps": "DevOps・ホスティング",
+    "cloudServices": "クラウド・データベースサービス",
     "apiIntegrations": "API連携",
     "authenticationServices": "認証サービス",
-    "operatingSystems": "オペレーティングシステム",
-    "containers": "コンテナ"
+    "operatingSystems": "OS・コンテナ"
   },
   "projects": {
     "title": "開発したプロジェクト:",
@@ -123,7 +123,7 @@
                   "Cloudflare R2"
                 ]
               },
-              { "label": "API連携", "tools": ["ACLEDA ToanchetPayment", "KHQR", "Discord", "Telegram", "Resend"] },
+              { "label": "API連携", "tools": ["Toanchet Pay API", "KHQR", "Discord", "Telegram", "Resend"] },
               {
                 "label": "管理画面",
                 "tools": [

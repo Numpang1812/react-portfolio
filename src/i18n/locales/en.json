@@ -76,14 +76,14 @@
   "toolkit": {
     "title": "Tool Kit:",
     "languages": "Languages",
-    "frameworks": "Frameworks",
+    "frameworks": "Build Tools & Frameworks",
+    "aiTools": "AI Tools",
     "databases": "Databases",
-    "devOps": "DevOps",
-    "cloudServices": "Cloud Services",
+    "devOps": "DevOps & Hosting",
+    "cloudServices": "Cloud & Database Services",
     "apiIntegrations": "API Integrations",
     "authenticationServices": "Authentication Services",
-    "operatingSystems": "Operating Systems",
-    "containers": "Containers"
+    "operatingSystems": "Operating Systems & Containers"
   },
   "projects": {
     "title": "Featured Projects:",
@@ -123,7 +123,7 @@
                   "Cloudflare R2"
                 ]
               },
-              { "label": "API Integrations", "tools": ["ACLEDA ToanchetPayment", "KHQR", "Discord", "Telegram", "Resend"] },
+              { "label": "API Integrations", "tools": ["Toanchet Pay API", "KHQR", "Discord", "Telegram", "Resend"] },
               {
                 "label": "Admin",
                 "tools": [
@@ -142,7 +142,7 @@
                 ]
               }
             ],
-            "technicalNotes": "Pang worked mainly on the iOS and Android app. Its develop branch uses Expo 57, React Native 0.86 and React 19.2. PR #217 proposes Expo 58, React Native 0.88, React 19.3 and Node.js 26 and is pending. The app uses expo-router, Reanimated, Gesture Handler, bottom-sheet, Firebase Auth, Firestore and Storage, SWR, React Hook Form, Zod, i18next for en/ja/km/zh-CN, react-native-maps, Sentry and Vitest. Payments use ACLEDA ToanchetPayment API and Bakong KHQR. iOS builds through EAS Cloud for TestFlight. Android builds locally with Gradle for Play internal testing. Separate Firebase environments support development and production. The backend uses Firebase Cloud Functions on Node.js 22 with TypeScript, firebase-functions 6, firebase-admin 12 and Firestore in asia-northeast1. It integrates Discord, Telegram, ACLEDA ToanchetPayment API, Bakong KHQR, Resend and Sentry. Admin uses Laravel 12, PHP 8.2+, Sanctum, MySQL 8.4 and Mailpit with Sail. Its frontend uses React 19, Vite 7, React Router 7, TanStack Query, Zustand, Tailwind CSS 4, shadcn/Radix, i18next and @zxing/browser QR scanning. The static Astro 7 website uses Tailwind CSS 4, React and Zod, runs on Firebase Hosting and serves legal pages used by the app. MAP_LIST.json is served from Firebase Storage and shop images are stored in Cloudflare R2. A PostgreSQL map CMS is planned, with Firebase SQL Connect and Supabase under consideration."
+            "technicalNotes": "Pang worked mainly on the iOS and Android app. Its develop branch uses Expo 57, React Native 0.86 and React 19.2. PR #217 proposes Expo 58, React Native 0.88, React 19.3 and Node.js 26 and is pending. The app uses expo-router, Reanimated, Gesture Handler, bottom-sheet, Firebase Auth, Firestore and Storage, SWR, React Hook Form, Zod, i18next for en/ja/km/zh-CN, react-native-maps, Sentry and Vitest. Payments use Toanchet Pay API and Bakong KHQR. iOS builds through EAS Cloud for TestFlight. Android builds locally with Gradle for Play internal testing. Separate Firebase environments support development and production. The backend uses Firebase Cloud Functions on Node.js 22 with TypeScript, firebase-functions 6, firebase-admin 12 and Firestore in asia-northeast1. It integrates Discord, Telegram, Toanchet Pay API, Bakong KHQR, Resend and Sentry. Admin uses Laravel 12, PHP 8.2+, Sanctum, MySQL 8.4 and Mailpit with Sail. Its frontend uses React 19, Vite 7, React Router 7, TanStack Query, Zustand, Tailwind CSS 4, shadcn/Radix, i18next and @zxing/browser QR scanning. The static Astro 7 website uses Tailwind CSS 4, React and Zod, runs on Firebase Hosting and serves legal pages used by the app. MAP_LIST.json is served from Firebase Storage and shop images are stored in Cloudflare R2. A PostgreSQL map CMS is planned, with Firebase SQL Connect and Supabase under consideration."
           },
           {
             "title": "Property Mart",
