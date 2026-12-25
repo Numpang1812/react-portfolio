@@ -4,6 +4,8 @@ import portfolio from '../src/i18n/locales/en.json' with { type: 'json' };
 import limits from '../src/panggpt-limits.json' with { type: 'json' };
 
 const MAX_INPUT_BYTES = 12000;
+// Reserve enough UTF-8 space for any message accepted by the client.
+const MAX_SYSTEM_PROMPT_BYTES = MAX_INPUT_BYTES - limits.maxMessageLength * 4;
 const DEFAULT_OUTPUT_TOKENS = 768;
 const MAX_OUTPUT_TOKENS = 2048;
 const PROVIDER_TIMEOUT_MS = 7500;
@@ -25,7 +27,7 @@ Example: "I make music on weekends" → "Ohhhh I see, that's really cool. Music'
 const publicProfile = [
   portfolio.home.greeting,
   ...portfolio.experience.items.map(({ company, title, period, description }) =>
-    `${company} | ${title} | ${period}. ${description}`),
+    `${company} | ${title} | ${period}${description ? `. ${description}` : ''}`),
   ...portfolio.education.items.map(({ institution, degree, period }) =>
     `${institution} | ${degree} | ${period}`),
   ...Object.values(portfolio.projects.groups).flatMap(group => [
@@ -35,17 +37,33 @@ const publicProfile = [
       const description = 'description' in project ? `: ${project.description}` : '';
       const link = 'url' in project ? ` ${project.url}` : '';
       const role = 'role' in project && project.role ? ` | Role ${project.role}` : '';
-      const stack = 'stack' in project && project.stack
-        ? ` | Stack ${project.stack.map(({ label, tools }) => `${label} ${tools.join(', ')}`).join(' | ')}` : '';
-      const notes = 'technicalNotes' in project && project.technicalNotes ? ` | ${project.technicalNotes}` : '';
-      return `${project.title}${description}${link}${role}${stack}${notes}`;
+      return `${project.title}${description}${link}${role}`;
     }),
   ]),
   'Interests: FC Barcelona and Messi, running, Minecraft, Mobile Legends (Suyou), Black Clover, singing, Khmer music, Japanese culture, Hokkaido, hiking, hotpot, and iced lattes.',
   'Khmer music picks include "4starlove" by Tep Piseth, "Lady" by Preap Sovath, and "Prorpun Komsot" by Tena.',
+  // Give each project a concise stack before adding longer details.
+  ...Object.values(portfolio.projects.groups).flatMap(group => group.items.flatMap(project => {
+    if (!('stack' in project) || !project.stack) return [];
+    const tools = [...new Set(project.stack.flatMap(({ tools }) => tools))];
+    return [`${project.title} selected tools: ${tools.slice(0, 4).join(', ')}`];
+  })),
+  // Add detailed project context after the summaries so it cannot crowd out
+  // the core portfolio or the visitor's message as the portfolio grows.
+  ...Object.values(portfolio.projects.groups).flatMap(group => group.items.flatMap(project => {
+    const stack = 'stack' in project && project.stack
+      ? [`${project.title} stack: ${project.stack.map(({ label, tools }) => `${label} ${tools.join(', ')}`).join(' | ')}`] : [];
+    return stack;
+  })),
+  ...Object.values(portfolio.projects.groups).flatMap(group => group.items.flatMap(project =>
+    'technicalNotes' in project && project.technicalNotes ? [`${project.title}: ${project.technicalNotes}`] : [])),
 ];
 
-const systemPrompt = `${personality}\n\nPublic profile\n${publicProfile.join('\n')}`;
+const systemPrompt = publicProfile.reduce((prompt, line) => {
+  const addition = `\n${line}`;
+  return Buffer.byteLength(prompt) + Buffer.byteLength(addition) <= MAX_SYSTEM_PROMPT_BYTES
+    ? prompt + addition : prompt;
+}, `${personality}\n\nPublic profile`);
 const CHAT_INPUT_BYTES = MAX_INPUT_BYTES - Buffer.byteLength(systemPrompt);
 
 /** @typedef {{ role: 'user' | 'assistant', content: string }} ChatMessage */
