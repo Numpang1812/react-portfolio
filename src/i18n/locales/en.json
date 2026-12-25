@@ -190,6 +190,18 @@
         "degree": "Bachelor of Science in Software Development",
         "period": "2024 - Present",
         "description": "Currently pursuing a degree related with software development and architectural design"
+      },
+      {
+        "institution": "Australian Centre of Education (ACE)",
+        "degree": "General English Program",
+        "period": "2017 - 2023",
+        "description": "Completed the General English Program and six diploma courses, developing English language skills through structured study."
+      },
+      {
+        "institution": "Japanese IT Pathway Program",
+        "degree": "Japanese and IT",
+        "period": "2024 - 2026",
+        "description": "Completed a two-year intensive program at AUPP combining Japanese language study with IT learning."
       }
     ]
   },

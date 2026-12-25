@@ -190,6 +190,18 @@
         "degree": "ソフトウェア開発学士号",
         "period": "2024 - 現在",
         "description": "現在、ソフトウェア開発とアーキテクチャデザインに関連する学位を取得中です"
+      },
+      {
+        "institution": "Australian Centre of Education (ACE)",
+        "degree": "一般英語プログラム",
+        "period": "2017 - 2023",
+        "description": "一般英語プログラムと6つのディプロマコースを修了し、体系的な学習を通じて英語力を養いました。"
+      },
+      {
+        "institution": "Japanese IT Pathway Program",
+        "degree": "日本語とIT",
+        "period": "2024 - 2026",
+        "description": "AUPPで日本語とITの学習を組み合わせた2年間の集中プログラムを修了しました。"
       }
     ]
   },
